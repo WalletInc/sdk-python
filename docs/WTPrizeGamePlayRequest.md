@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **promotion_id** | **object** |  | 
 **phone_verification_token** | **object** |  | 
+**excluded_states_residency_confirmed** | **object** |  | [optional] 
 
 ## Example
 

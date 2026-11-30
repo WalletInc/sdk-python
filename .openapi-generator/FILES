@@ -554,6 +554,8 @@ docs/WTPosMachineCreateParams.md
 docs/WTPosMachineUpdateParams.md
 docs/WTPrivacyRequestChannel.md
 docs/WTPrizeGameActivePromotion.md
+docs/WTPrizeGameActiveRequest.md
+docs/WTPrizeGameItem.md
 docs/WTPrizeGamePlayLimitPeriod.md
 docs/WTPrizeGamePlayRequest.md
 docs/WTPrizeGamePlayResult.md
@@ -561,8 +563,12 @@ docs/WTPrizeGamePlayResultOutcome.md
 docs/WTPrizeGamePlayResultPrize.md
 docs/WTPrizeGameTrigger.md
 docs/WTPrizeGameType.md
+docs/WTPrizeItemRules.md
 docs/WTPrizePromotion.md
 docs/WTPrizePromotionCreateParams.md
+docs/WTPrizePromotionItem.md
+docs/WTPrizePromotionItemCreateParams.md
+docs/WTPrizePromotionLargePoolStates.md
 docs/WTPrizePromotionPrizeTier.md
 docs/WTPrizePromotionUpdateParams.md
 docs/WTProductCreateParams.md
@@ -668,6 +674,7 @@ docs/WTWalletConfigurationSaveWalletRecordDonationLabel.md
 docs/WTWalletConfigurationSaveWalletRecordGooglePassStyle.md
 docs/WTWalletConfigurationSaveWalletRecordPassBrandKit.md
 docs/WTWalletConfigurationSaveWalletRecordSmsOptInSourceID.md
+docs/WTWalletCornerStyle.md
 docs/WTWalletHeaderStyle.md
 docs/WTWalletItemRedemption.md
 docs/WTWalletObjectPrefixCounts.md
@@ -1265,6 +1272,8 @@ test/test_wt_pos_machine_create_params.py
 test/test_wt_pos_machine_update_params.py
 test/test_wt_privacy_request_channel.py
 test/test_wt_prize_game_active_promotion.py
+test/test_wt_prize_game_active_request.py
+test/test_wt_prize_game_item.py
 test/test_wt_prize_game_play_limit_period.py
 test/test_wt_prize_game_play_request.py
 test/test_wt_prize_game_play_result.py
@@ -1272,8 +1281,12 @@ test/test_wt_prize_game_play_result_outcome.py
 test/test_wt_prize_game_play_result_prize.py
 test/test_wt_prize_game_trigger.py
 test/test_wt_prize_game_type.py
+test/test_wt_prize_item_rules.py
 test/test_wt_prize_promotion.py
 test/test_wt_prize_promotion_create_params.py
+test/test_wt_prize_promotion_item.py
+test/test_wt_prize_promotion_item_create_params.py
+test/test_wt_prize_promotion_large_pool_states.py
 test/test_wt_prize_promotion_prize_tier.py
 test/test_wt_prize_promotion_update_params.py
 test/test_wt_product_create_params.py
@@ -1363,6 +1376,7 @@ test/test_wt_wallet_configuration_save_wallet_record_donation_label.py
 test/test_wt_wallet_configuration_save_wallet_record_google_pass_style.py
 test/test_wt_wallet_configuration_save_wallet_record_pass_brand_kit.py
 test/test_wt_wallet_configuration_save_wallet_record_sms_opt_in_source_id.py
+test/test_wt_wallet_corner_style.py
 test/test_wt_wallet_header_style.py
 test/test_wt_wallet_item_redemption.py
 test/test_wt_wallet_object_prefix_counts.py
@@ -1967,6 +1981,8 @@ wallet/models/wt_pos_machine_create_params.py
 wallet/models/wt_pos_machine_update_params.py
 wallet/models/wt_privacy_request_channel.py
 wallet/models/wt_prize_game_active_promotion.py
+wallet/models/wt_prize_game_active_request.py
+wallet/models/wt_prize_game_item.py
 wallet/models/wt_prize_game_play_limit_period.py
 wallet/models/wt_prize_game_play_request.py
 wallet/models/wt_prize_game_play_result.py
@@ -1974,8 +1990,12 @@ wallet/models/wt_prize_game_play_result_outcome.py
 wallet/models/wt_prize_game_play_result_prize.py
 wallet/models/wt_prize_game_trigger.py
 wallet/models/wt_prize_game_type.py
+wallet/models/wt_prize_item_rules.py
 wallet/models/wt_prize_promotion.py
 wallet/models/wt_prize_promotion_create_params.py
+wallet/models/wt_prize_promotion_item.py
+wallet/models/wt_prize_promotion_item_create_params.py
+wallet/models/wt_prize_promotion_large_pool_states.py
 wallet/models/wt_prize_promotion_prize_tier.py
 wallet/models/wt_prize_promotion_update_params.py
 wallet/models/wt_product_create_params.py
@@ -2065,6 +2085,7 @@ wallet/models/wt_wallet_configuration_save_wallet_record_donation_label.py
 wallet/models/wt_wallet_configuration_save_wallet_record_google_pass_style.py
 wallet/models/wt_wallet_configuration_save_wallet_record_pass_brand_kit.py
 wallet/models/wt_wallet_configuration_save_wallet_record_sms_opt_in_source_id.py
+wallet/models/wt_wallet_corner_style.py
 wallet/models/wt_wallet_header_style.py
 wallet/models/wt_wallet_item_redemption.py
 wallet/models/wt_wallet_object_prefix_counts.py

@@ -6,10 +6,11 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**archive_advertisement_credit**](PrizesApi.md#archive_advertisement_credit) | **DELETE** /v2/payment/advertisementCredit/{id} | Archive Prize
 [**create_advertisement_credit**](PrizesApi.md#create_advertisement_credit) | **POST** /v2/payment/advertisementCredit | Create Prize
-[**create_prize_promotion**](PrizesApi.md#create_prize_promotion) | **POST** /v2/prizePromotions | Create a prize-game promotion Creates one instant-win promotion for the authenticated merchant. Guardrails enforced: purchase-independent trigger only, odds within (0,1], currency-valued prizes belonging to the merchant, total prize-pool value above $500 requires registration attestation, minimum age 18, and only one live promotion per game type.
+[**create_prize_promotion**](PrizesApi.md#create_prize_promotion) | **POST** /v2/prizePromotions | Create a prize-game promotion Creates one instant-win promotion for the authenticated merchant. Every play wins one of its items, picked by the item odds (which add up to 100%). Guardrails enforced: purchase-independent trigger only; items are claimable things, never cash, credit, gift cards or restricted products; a prize pool over $500 needs the registration attestation, and over $5,000 Florida and New York registration or exclusion; minimum age 18; and one live promotion per game type.
 [**fetch_advertisement_credit_by_id**](PrizesApi.md#fetch_advertisement_credit_by_id) | **GET** /v2/payment/advertisementCredit/{id} | Get Prize
 [**fetch_advertisement_credit_scans**](PrizesApi.md#fetch_advertisement_credit_scans) | **GET** /v2/payment/advertisementCredit/scans/{id} | Get Prizes awarded
 [**fetch_all_advertisement_credits**](PrizesApi.md#fetch_all_advertisement_credits) | **GET** /v2/payment/advertisementCredit/all | Get all Prizes
+[**fetch_prize_item_rules**](PrizesApi.md#fetch_prize_item_rules) | **GET** /prizePromotions/itemRules | The rules a prize-game item must meet The label length limit, the claim-terms length limit, and the word lists a label may not use: words that read as cash or credit, and words naming alcohol, tobacco, vaping or cannabis products. Every create is checked against the same rules.
 [**fetch_prize_promotions**](PrizesApi.md#fetch_prize_promotions) | **GET** /v2/prizePromotions/all | List the merchant&#39;s prize-game promotions
 [**restore_advertisement_credit**](PrizesApi.md#restore_advertisement_credit) | **PATCH** /v2/payment/advertisementCredit/{id} | Restore Prize
 [**update_advertisement_credit**](PrizesApi.md#update_advertisement_credit) | **PUT** /v2/payment/advertisementCredit/{id} | Update Prize
@@ -182,7 +183,7 @@ Name | Type | Description  | Notes
 # **create_prize_promotion**
 > WTPrizePromotion create_prize_promotion(wt_prize_promotion_create_params)
 
-Create a prize-game promotion Creates one instant-win promotion for the authenticated merchant. Guardrails enforced: purchase-independent trigger only, odds within (0,1], currency-valued prizes belonging to the merchant, total prize-pool value above $500 requires registration attestation, minimum age 18, and only one live promotion per game type.
+Create a prize-game promotion Creates one instant-win promotion for the authenticated merchant. Every play wins one of its items, picked by the item odds (which add up to 100%). Guardrails enforced: purchase-independent trigger only; items are claimable things, never cash, credit, gift cards or restricted products; a prize pool over $500 needs the registration attestation, and over $5,000 Florida and New York registration or exclusion; minimum age 18; and one live promotion per game type.
 
 ### Example
 
@@ -219,7 +220,7 @@ with wallet.ApiClient(configuration) as api_client:
     wt_prize_promotion_create_params = wallet.WTPrizePromotionCreateParams() # WTPrizePromotionCreateParams | 
 
     try:
-        # Create a prize-game promotion Creates one instant-win promotion for the authenticated merchant. Guardrails enforced: purchase-independent trigger only, odds within (0,1], currency-valued prizes belonging to the merchant, total prize-pool value above $500 requires registration attestation, minimum age 18, and only one live promotion per game type.
+        # Create a prize-game promotion Creates one instant-win promotion for the authenticated merchant. Every play wins one of its items, picked by the item odds (which add up to 100%). Guardrails enforced: purchase-independent trigger only; items are claimable things, never cash, credit, gift cards or restricted products; a prize pool over $500 needs the registration attestation, and over $5,000 Florida and New York registration or exclusion; minimum age 18; and one live promotion per game type.
         api_response = api_instance.create_prize_promotion(wt_prize_promotion_create_params)
         print("The response of PrizesApi->create_prize_promotion:\n")
         pprint(api_response)
@@ -496,6 +497,81 @@ Name | Type | Description  | Notes
 **200** | Ok |  -  |
 **401** | Authentication Failed |  -  |
 **422** | Validation Failed |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **fetch_prize_item_rules**
+> WTPrizeItemRules fetch_prize_item_rules()
+
+The rules a prize-game item must meet The label length limit, the claim-terms length limit, and the word lists a label may not use: words that read as cash or credit, and words naming alcohol, tobacco, vaping or cannabis products. Every create is checked against the same rules.
+
+### Example
+
+* Api Key Authentication (api_token):
+
+```python
+import wallet
+from wallet.models.wt_prize_item_rules import WTPrizeItemRules
+from wallet.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.wall.et
+# See configuration.py for a list of all supported configuration parameters.
+configuration = wallet.Configuration(
+    host = "https://api.wall.et"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_token
+configuration.api_key['api_token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with wallet.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = wallet.PrizesApi(api_client)
+
+    try:
+        # The rules a prize-game item must meet The label length limit, the claim-terms length limit, and the word lists a label may not use: words that read as cash or credit, and words naming alcohol, tobacco, vaping or cannabis products. Every create is checked against the same rules.
+        api_response = api_instance.fetch_prize_item_rules()
+        print("The response of PrizesApi->fetch_prize_item_rules:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PrizesApi->fetch_prize_item_rules: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**WTPrizeItemRules**](WTPrizeItemRules.md)
+
+### Authorization
+
+[api_token](../README.md#api_token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**401** | Authentication Failed |  -  |
 **500** | Internal Server Error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

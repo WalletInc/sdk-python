@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**create_virtual_business_card_v_card**](InteractionsApi.md#create_virtual_business_card_v_card) | **GET** /wallet/virtualBusinessCard/vCard/{id} | Download a non-representative&#39;s Virtual Business Card
 [**fetch_active_dynamic_vouchers**](InteractionsApi.md#fetch_active_dynamic_vouchers) | **GET** /wallet/dyanmicVoucher/fetchActive | Get a merchant&#39;s active dynamic vouchers
 [**fetch_active_prize_game_promotion**](InteractionsApi.md#fetch_active_prize_game_promotion) | **GET** /wallet/prizeGame/active/{merchantID} | Get the active prize-game promotion Guest-facing read that drives the game UI and the Official Rules surface: sponsor (the merchant), title, honest odds disclosure, prize list, play limits, and the minimum age. Returns { active: false } when the merchant has no live promotion for the game.
+[**fetch_active_prize_game_promotion_for_guest**](InteractionsApi.md#fetch_active_prize_game_promotion_for_guest) | **POST** /wallet/prizeGame/active/{merchantID} | Get the active prize-game promotion, with this guest&#39;s plays left The same read as the GET, with the guest&#39;s phone-verification token in the body instead of the URL, so it stays out of proxy access logs. Returns playsRemaining when the token is valid.
 [**fetch_advertisement_credit_scans_from_list**](InteractionsApi.md#fetch_advertisement_credit_scans_from_list) | **POST** /wallet/advertisementCredit/fetchScans/{merchantID} | Get multiple credit scans w/ array of IDs
 [**fetch_all_static_vouchers_associated_with_customer_with_voucher_id**](InteractionsApi.md#fetch_all_static_vouchers_associated_with_customer_with_voucher_id) | **GET** /wallet/staticVoucher/all | Get a customer&#39;s static vouchers on the basis of a given voucher ID
 [**fetch_customer_tickets_with_token**](InteractionsApi.md#fetch_customer_tickets_with_token) | **POST** /wallet/tickets/fetchCustomerTicketsWithToken | Get a customer&#39;s upcoming tickets via phone verification token
@@ -636,6 +637,77 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**422** | Validation Failed |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **fetch_active_prize_game_promotion_for_guest**
+> WTPrizeGameActivePromotion fetch_active_prize_game_promotion_for_guest(merchant_id, wt_prize_game_active_request)
+
+Get the active prize-game promotion, with this guest's plays left The same read as the GET, with the guest's phone-verification token in the body instead of the URL, so it stays out of proxy access logs. Returns playsRemaining when the token is valid.
+
+### Example
+
+
+```python
+import wallet
+from wallet.models.wt_prize_game_active_promotion import WTPrizeGameActivePromotion
+from wallet.models.wt_prize_game_active_request import WTPrizeGameActiveRequest
+from wallet.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.wall.et
+# See configuration.py for a list of all supported configuration parameters.
+configuration = wallet.Configuration(
+    host = "https://api.wall.et"
+)
+
+
+# Enter a context with an instance of the API client
+with wallet.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = wallet.InteractionsApi(api_client)
+    merchant_id = 'merchant_id_example' # str | 
+    wt_prize_game_active_request = wallet.WTPrizeGameActiveRequest() # WTPrizeGameActiveRequest | 
+
+    try:
+        # Get the active prize-game promotion, with this guest's plays left The same read as the GET, with the guest's phone-verification token in the body instead of the URL, so it stays out of proxy access logs. Returns playsRemaining when the token is valid.
+        api_response = api_instance.fetch_active_prize_game_promotion_for_guest(merchant_id, wt_prize_game_active_request)
+        print("The response of InteractionsApi->fetch_active_prize_game_promotion_for_guest:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling InteractionsApi->fetch_active_prize_game_promotion_for_guest: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **merchant_id** | **str**|  | 
+ **wt_prize_game_active_request** | [**WTPrizeGameActiveRequest**](WTPrizeGameActiveRequest.md)|  | 
+
+### Return type
+
+[**WTPrizeGameActivePromotion**](WTPrizeGameActivePromotion.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

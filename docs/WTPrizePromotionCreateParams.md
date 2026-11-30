@@ -7,15 +7,22 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **game_type** | [**WTPrizeGameType**](WTPrizeGameType.md) |  | 
 **title** | **object** |  | 
-**win_odds** | **object** |  | 
-**prize_tiers** | **object** |  | 
-**per_guest_play_limit** | **int** |  | 
+**win_odds** | **object** |  | [optional] 
+**prize_tiers** | **object** |  | [optional] 
+**items** | **object** |  | [optional] 
+**no_restricted_items_attested** | **object** |  | [optional] 
+**sponsor_terms_accepted** | **object** |  | [optional] 
+**sponsor_legal_name** | **object** |  | [optional] 
+**per_guest_play_limit** | **object** |  | 
 **play_limit_period** | [**WTPrizeGamePlayLimitPeriod**](WTPrizeGamePlayLimitPeriod.md) |  | 
-**start_date** | **datetime** |  | 
-**end_date** | **datetime** |  | 
+**start_date** | **object** |  | 
+**end_date** | **object** |  | 
+**time_zone** | **object** |  | [optional] 
 **trigger_type** | [**WTPrizeGameTrigger**](WTPrizeGameTrigger.md) |  | 
 **minimum_age** | **object** |  | [optional] 
-**registration_attested** | **bool** |  | [optional] 
+**registration_attested** | **object** |  | [optional] 
+**large_pool_states** | [**WTPrizePromotionLargePoolStates**](WTPrizePromotionLargePoolStates.md) |  | [optional] 
+**florida_new_york_registration_attested** | **object** |  | [optional] 
 
 ## Example
 

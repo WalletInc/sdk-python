@@ -5,6 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**claim_by_date** | **object** |  | [optional] 
+**claim_terms** | **object** |  | [optional] 
+**item_id** | **object** |  | [optional] 
 **title** | **object** |  | [optional] 
 **scan_id** | **object** |  | 
 **advertisement_credit_id** | **object** |  | 

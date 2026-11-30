@@ -9,14 +9,25 @@ Name | Type | Description | Notes
 **title** | **object** |  | 
 **win_odds** | **object** |  | 
 **prize_tiers** | **object** |  | 
+**items** | **object** |  | [optional] 
+**no_restricted_items_attested** | **object** |  | [optional] 
+**sponsor_terms_accepted** | **object** |  | [optional] 
+**sponsor_legal_name** | **object** |  | [optional] 
 **per_guest_play_limit** | **object** |  | 
 **play_limit_period** | [**WTPrizeGamePlayLimitPeriod**](WTPrizeGamePlayLimitPeriod.md) |  | 
 **start_date** | **object** |  | 
 **end_date** | **object** |  | 
+**time_zone** | **object** |  | [optional] 
 **trigger_type** | [**WTPrizeGameTrigger**](WTPrizeGameTrigger.md) |  | 
 **minimum_age** | **object** |  | [optional] 
 **registration_attested** | **object** |  | [optional] 
+**large_pool_states** | [**WTPrizePromotionLargePoolStates**](WTPrizePromotionLargePoolStates.md) |  | [optional] 
+**florida_new_york_registration_attested** | **object** |  | [optional] 
 **id** | **object** |  | 
+**excluded_states** | **object** |  | [optional] 
+**sponsor_terms_accepted_at** | **object** |  | [optional] 
+**sponsor_address** | **object** |  | [optional] 
+**sponsor_state** | **object** |  | [optional] 
 **merchant_id** | **object** |  | 
 **is_active** | **object** |  | 
 **total_prize_pool_value** | **object** |  | 
