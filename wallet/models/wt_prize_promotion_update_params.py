@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T03:13:19.888Z
+    Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T18:24:32.497Z
 
     The version of the OpenAPI document: 2.69.1
     Contact: development@wallet.inc
@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from wallet.models.wt_prize_game_placement import WTPrizeGamePlacement
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,9 +29,10 @@ class WTPrizePromotionUpdateParams(BaseModel):
     WTPrizePromotionUpdateParams
     """ # noqa: E501
     is_active: Optional[Any] = Field(default=None, alias="isActive")
+    placement: Optional[WTPrizeGamePlacement] = None
     end_date: Optional[Any] = Field(default=None, alias="endDate")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["isActive", "endDate"]
+    __properties: ClassVar[List[str]] = ["isActive", "placement", "endDate"]
 
     model_config = {
         "populate_by_name": True,
@@ -73,6 +75,9 @@ class WTPrizePromotionUpdateParams(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of placement
+        if self.placement:
+            _dict['placement'] = self.placement.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -101,6 +106,7 @@ class WTPrizePromotionUpdateParams(BaseModel):
 
         _obj = cls.model_validate({
             "isActive": obj.get("isActive"),
+            "placement": WTPrizeGamePlacement.from_dict(obj["placement"]) if obj.get("placement") is not None else None,
             "endDate": obj.get("endDate")
         })
         # store additional fields in additional_properties

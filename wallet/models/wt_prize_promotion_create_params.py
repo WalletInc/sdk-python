@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T03:13:19.888Z
+    Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T18:24:32.497Z
 
     The version of the OpenAPI document: 2.69.1
     Contact: development@wallet.inc
@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from wallet.models.wt_prize_game_placement import WTPrizeGamePlacement
 from wallet.models.wt_prize_game_play_limit_period import WTPrizeGamePlayLimitPeriod
 from wallet.models.wt_prize_game_trigger import WTPrizeGameTrigger
 from wallet.models.wt_prize_game_type import WTPrizeGameType
@@ -51,8 +52,9 @@ class WTPrizePromotionCreateParams(BaseModel):
     registration_attested: Optional[Any] = Field(default=None, alias="registrationAttested")
     large_pool_states: Optional[WTPrizePromotionLargePoolStates] = Field(default=None, alias="largePoolStates")
     florida_new_york_registration_attested: Optional[Any] = Field(default=None, alias="floridaNewYorkRegistrationAttested")
+    placement: Optional[WTPrizeGamePlacement] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["gameType", "title", "winOdds", "prizeTiers", "items", "noRestrictedItemsAttested", "sponsorTermsAccepted", "sponsorLegalName", "freePlayLocation", "paymentDesignID", "perGuestPlayLimit", "playLimitPeriod", "startDate", "endDate", "timeZone", "triggerType", "minimumAge", "registrationAttested", "largePoolStates", "floridaNewYorkRegistrationAttested"]
+    __properties: ClassVar[List[str]] = ["gameType", "title", "winOdds", "prizeTiers", "items", "noRestrictedItemsAttested", "sponsorTermsAccepted", "sponsorLegalName", "freePlayLocation", "paymentDesignID", "perGuestPlayLimit", "playLimitPeriod", "startDate", "endDate", "timeZone", "triggerType", "minimumAge", "registrationAttested", "largePoolStates", "floridaNewYorkRegistrationAttested", "placement"]
 
     model_config = {
         "populate_by_name": True,
@@ -107,6 +109,9 @@ class WTPrizePromotionCreateParams(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of large_pool_states
         if self.large_pool_states:
             _dict['largePoolStates'] = self.large_pool_states.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of placement
+        if self.placement:
+            _dict['placement'] = self.placement.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -223,7 +228,8 @@ class WTPrizePromotionCreateParams(BaseModel):
             "minimumAge": obj.get("minimumAge"),
             "registrationAttested": obj.get("registrationAttested"),
             "largePoolStates": WTPrizePromotionLargePoolStates.from_dict(obj["largePoolStates"]) if obj.get("largePoolStates") is not None else None,
-            "floridaNewYorkRegistrationAttested": obj.get("floridaNewYorkRegistrationAttested")
+            "floridaNewYorkRegistrationAttested": obj.get("floridaNewYorkRegistrationAttested"),
+            "placement": WTPrizeGamePlacement.from_dict(obj["placement"]) if obj.get("placement") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

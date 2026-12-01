@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **is_active** | **object** |  | [optional] 
+**placement** | [**WTPrizeGamePlacement**](WTPrizeGamePlacement.md) |  | [optional] 
 **end_date** | **object** |  | [optional] 
 
 ## Example

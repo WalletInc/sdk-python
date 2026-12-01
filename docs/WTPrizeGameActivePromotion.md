@@ -28,6 +28,8 @@ Name | Type | Description | Notes
 **items** | **object** |  | [optional] 
 **excluded_states** | **object** |  | [optional] 
 **no_purchase_necessary** | **object** |  | [optional] 
+**state** | [**WTPrizeGameState**](WTPrizeGameState.md) |  | [optional] 
+**placement** | [**WTPrizeGamePlacement**](WTPrizeGamePlacement.md) |  | [optional] 
 
 ## Example
 

@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **registration_attested** | **object** |  | [optional] 
 **large_pool_states** | [**WTPrizePromotionLargePoolStates**](WTPrizePromotionLargePoolStates.md) |  | [optional] 
 **florida_new_york_registration_attested** | **object** |  | [optional] 
+**placement** | [**WTPrizeGamePlacement**](WTPrizeGamePlacement.md) |  | [optional] 
 **id** | **object** |  | 
 **excluded_states** | **object** |  | [optional] 
 **sponsor_terms_accepted_at** | **object** |  | [optional] 

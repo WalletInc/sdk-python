@@ -5,7 +5,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T03:13:19.888Z
+    Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T18:24:32.497Z
 
     The version of the OpenAPI document: 2.69.1
     Contact: development@wallet.inc
@@ -592,11 +592,13 @@ from wallet.models.wt_privacy_request_channel import WTPrivacyRequestChannel
 from wallet.models.wt_prize_game_active_promotion import WTPrizeGameActivePromotion
 from wallet.models.wt_prize_game_active_request import WTPrizeGameActiveRequest
 from wallet.models.wt_prize_game_item import WTPrizeGameItem
+from wallet.models.wt_prize_game_placement import WTPrizeGamePlacement
 from wallet.models.wt_prize_game_play_limit_period import WTPrizeGamePlayLimitPeriod
 from wallet.models.wt_prize_game_play_request import WTPrizeGamePlayRequest
 from wallet.models.wt_prize_game_play_result import WTPrizeGamePlayResult
 from wallet.models.wt_prize_game_play_result_outcome import WTPrizeGamePlayResultOutcome
 from wallet.models.wt_prize_game_play_result_prize import WTPrizeGamePlayResultPrize
+from wallet.models.wt_prize_game_state import WTPrizeGameState
 from wallet.models.wt_prize_game_trigger import WTPrizeGameTrigger
 from wallet.models.wt_prize_game_type import WTPrizeGameType
 from wallet.models.wt_prize_item_rules import WTPrizeItemRules

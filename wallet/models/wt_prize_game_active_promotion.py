@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T03:13:19.888Z
+    Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T18:24:32.497Z
 
     The version of the OpenAPI document: 2.69.1
     Contact: development@wallet.inc
@@ -20,7 +20,9 @@ import json
 
 from pydantic import BaseModel, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from wallet.models.wt_prize_game_placement import WTPrizeGamePlacement
 from wallet.models.wt_prize_game_play_limit_period import WTPrizeGamePlayLimitPeriod
+from wallet.models.wt_prize_game_state import WTPrizeGameState
 from wallet.models.wt_prize_game_trigger import WTPrizeGameTrigger
 from wallet.models.wt_prize_game_type import WTPrizeGameType
 from typing import Optional, Set
@@ -53,8 +55,10 @@ class WTPrizeGameActivePromotion(BaseModel):
     items: Optional[Any] = None
     excluded_states: Optional[Any] = Field(default=None, alias="excludedStates")
     no_purchase_necessary: Optional[Any] = Field(default=None, alias="noPurchaseNecessary")
+    state: Optional[WTPrizeGameState] = None
+    placement: Optional[WTPrizeGamePlacement] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["active", "promotionID", "gameType", "triggerType", "sponsorName", "sponsorLegalName", "sponsorAddress", "sponsorState", "isPlatformSponsor", "freePlayLocation", "title", "oddsDisclosure", "minimumAge", "startDate", "endDate", "timeZone", "perGuestPlayLimit", "playLimitPeriod", "playsRemaining", "prizes", "items", "excludedStates", "noPurchaseNecessary"]
+    __properties: ClassVar[List[str]] = ["active", "promotionID", "gameType", "triggerType", "sponsorName", "sponsorLegalName", "sponsorAddress", "sponsorState", "isPlatformSponsor", "freePlayLocation", "title", "oddsDisclosure", "minimumAge", "startDate", "endDate", "timeZone", "perGuestPlayLimit", "playLimitPeriod", "playsRemaining", "prizes", "items", "excludedStates", "noPurchaseNecessary", "state", "placement"]
 
     model_config = {
         "populate_by_name": True,
@@ -106,6 +110,12 @@ class WTPrizeGameActivePromotion(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of play_limit_period
         if self.play_limit_period:
             _dict['playLimitPeriod'] = self.play_limit_period.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of state
+        if self.state:
+            _dict['state'] = self.state.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of placement
+        if self.placement:
+            _dict['placement'] = self.placement.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -245,7 +255,9 @@ class WTPrizeGameActivePromotion(BaseModel):
             "prizes": obj.get("prizes"),
             "items": obj.get("items"),
             "excludedStates": obj.get("excludedStates"),
-            "noPurchaseNecessary": obj.get("noPurchaseNecessary")
+            "noPurchaseNecessary": obj.get("noPurchaseNecessary"),
+            "state": WTPrizeGameState.from_dict(obj["state"]) if obj.get("state") is not None else None,
+            "placement": WTPrizeGamePlacement.from_dict(obj["placement"]) if obj.get("placement") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
