@@ -4,17 +4,107 @@ All URIs are relative to *https://api.wall.et*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**adjust_member_points**](ClubMembersApi.md#adjust_member_points) | **POST** /membership/member/{memberID}/points/adjust | Adjust a member&#39;s points
 [**archive_member**](ClubMembersApi.md#archive_member) | **DELETE** /v2/membership/member/{id} | Archive Member
 [**create_member**](ClubMembersApi.md#create_member) | **POST** /v2/membership/member | Create Member
 [**fetch_member_by_id**](ClubMembersApi.md#fetch_member_by_id) | **GET** /v2/membership/member/{id} | Get Member
 [**fetch_member_history_log**](ClubMembersApi.md#fetch_member_history_log) | **POST** /v2/membership/member/history/log | Get Member history
+[**fetch_member_points_ledger**](ClubMembersApi.md#fetch_member_points_ledger) | **GET** /membership/member/{memberID}/points/ledger | Get a member&#39;s points history
 [**fetch_member_redemption_log**](ClubMembersApi.md#fetch_member_redemption_log) | **POST** /v2/membership/member/redemption/log | Get Member redemption log
 [**fetch_members_by_page**](ClubMembersApi.md#fetch_members_by_page) | **POST** /v2/membership/member/page | Get Members
 [**fetch_members_count**](ClubMembersApi.md#fetch_members_count) | **GET** /v2/membership/member/count | Count Members
+[**fetch_points_settings**](ClubMembersApi.md#fetch_points_settings) | **GET** /membership/points/settings | Get points settings
 [**restore_member**](ClubMembersApi.md#restore_member) | **PATCH** /v2/membership/member/{id} | Restore Member
+[**save_points_settings**](ClubMembersApi.md#save_points_settings) | **PUT** /membership/points/settings | Save points settings
 [**search_members**](ClubMembersApi.md#search_members) | **POST** /v2/membership/member/search | Search for Members
 [**update_member**](ClubMembersApi.md#update_member) | **PUT** /v2/membership/member/{id} | Update Member
 
+
+# **adjust_member_points**
+> WTPointsAdjustResult adjust_member_points(member_id, wt_points_adjust_params)
+
+Adjust a member's points
+
+Adds or removes points with a reason. A change that would take the balance below zero is refused, not floored. Sending the same `idempotencyKey` again returns the original result with `replayed: true`.
+
+### Example
+
+* Api Key Authentication (api_token):
+
+```python
+import wallet
+from wallet.models.wt_points_adjust_params import WTPointsAdjustParams
+from wallet.models.wt_points_adjust_result import WTPointsAdjustResult
+from wallet.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.wall.et
+# See configuration.py for a list of all supported configuration parameters.
+configuration = wallet.Configuration(
+    host = "https://api.wall.et"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_token
+configuration.api_key['api_token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with wallet.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = wallet.ClubMembersApi(api_client)
+    member_id = 'member_id_example' # str | 
+    wt_points_adjust_params = wallet.WTPointsAdjustParams() # WTPointsAdjustParams | 
+
+    try:
+        # Adjust a member's points
+        api_response = api_instance.adjust_member_points(member_id, wt_points_adjust_params)
+        print("The response of ClubMembersApi->adjust_member_points:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ClubMembersApi->adjust_member_points: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **member_id** | **str**|  | 
+ **wt_points_adjust_params** | [**WTPointsAdjustParams**](WTPointsAdjustParams.md)|  | 
+
+### Return type
+
+[**WTPointsAdjustResult**](WTPointsAdjustResult.md)
+
+### Authorization
+
+[api_token](../README.md#api_token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**401** | Authentication Failed |  -  |
+**404** | Member not found |  -  |
+**422** | Validation Failed |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **archive_member**
 > WTMember archive_member(id)
@@ -340,6 +430,97 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **fetch_member_points_ledger**
+> WTPointsLedgerPage fetch_member_points_ledger(member_id, page_num=page_num, page_size=page_size, start_date=start_date, end_date=end_date)
+
+Get a member's points history
+
+Every change to a member's points, newest first.
+
+### Example
+
+* Api Key Authentication (api_token):
+
+```python
+import wallet
+from wallet.models.wt_points_ledger_page import WTPointsLedgerPage
+from wallet.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.wall.et
+# See configuration.py for a list of all supported configuration parameters.
+configuration = wallet.Configuration(
+    host = "https://api.wall.et"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_token
+configuration.api_key['api_token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with wallet.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = wallet.ClubMembersApi(api_client)
+    member_id = 'member_id_example' # str | 
+    page_num = 1 # int |  (optional) (default to 1)
+    page_size = 25 # int |  (optional) (default to 25)
+    start_date = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
+    end_date = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
+
+    try:
+        # Get a member's points history
+        api_response = api_instance.fetch_member_points_ledger(member_id, page_num=page_num, page_size=page_size, start_date=start_date, end_date=end_date)
+        print("The response of ClubMembersApi->fetch_member_points_ledger:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ClubMembersApi->fetch_member_points_ledger: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **member_id** | **str**|  | 
+ **page_num** | **int**|  | [optional] [default to 1]
+ **page_size** | **int**|  | [optional] [default to 25]
+ **start_date** | **datetime**|  | [optional] 
+ **end_date** | **datetime**|  | [optional] 
+
+### Return type
+
+[**WTPointsLedgerPage**](WTPointsLedgerPage.md)
+
+### Authorization
+
+[api_token](../README.md#api_token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**401** | Authentication Failed |  -  |
+**404** | Member not found |  -  |
+**422** | Validation Failed |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **fetch_member_redemption_log**
 > MSMemberRedemptionPagination fetch_member_redemption_log(pagination_request_with_id_and_without_sort_options)
 
@@ -578,6 +759,84 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **fetch_points_settings**
+> WTPointsSettings fetch_points_settings()
+
+Get points settings
+
+Earning is off until the merchant switches it on. A merchant that never saved settings gets the defaults with `earningEnabled: false`.
+
+### Example
+
+* Api Key Authentication (api_token):
+
+```python
+import wallet
+from wallet.models.wt_points_settings import WTPointsSettings
+from wallet.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.wall.et
+# See configuration.py for a list of all supported configuration parameters.
+configuration = wallet.Configuration(
+    host = "https://api.wall.et"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_token
+configuration.api_key['api_token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with wallet.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = wallet.ClubMembersApi(api_client)
+
+    try:
+        # Get points settings
+        api_response = api_instance.fetch_points_settings()
+        print("The response of ClubMembersApi->fetch_points_settings:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ClubMembersApi->fetch_points_settings: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**WTPointsSettings**](WTPointsSettings.md)
+
+### Authorization
+
+[api_token](../README.md#api_token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**401** | Authentication Failed |  -  |
+**422** | Validation Failed |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **restore_member**
 > WTMember restore_member(id)
 
@@ -645,6 +904,89 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**401** | Authentication Failed |  -  |
+**422** | Validation Failed |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **save_points_settings**
+> WTPointsSettings save_points_settings(wt_points_settings_save_params)
+
+Save points settings
+
+Refused with 422 when the merchant's plan doesn't include Points on Purchase.
+
+### Example
+
+* Api Key Authentication (api_token):
+
+```python
+import wallet
+from wallet.models.wt_points_settings import WTPointsSettings
+from wallet.models.wt_points_settings_save_params import WTPointsSettingsSaveParams
+from wallet.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.wall.et
+# See configuration.py for a list of all supported configuration parameters.
+configuration = wallet.Configuration(
+    host = "https://api.wall.et"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_token
+configuration.api_key['api_token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with wallet.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = wallet.ClubMembersApi(api_client)
+    wt_points_settings_save_params = wallet.WTPointsSettingsSaveParams() # WTPointsSettingsSaveParams | 
+
+    try:
+        # Save points settings
+        api_response = api_instance.save_points_settings(wt_points_settings_save_params)
+        print("The response of ClubMembersApi->save_points_settings:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ClubMembersApi->save_points_settings: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **wt_points_settings_save_params** | [**WTPointsSettingsSaveParams**](WTPointsSettingsSaveParams.md)|  | 
+
+### Return type
+
+[**WTPointsSettings**](WTPointsSettings.md)
+
+### Authorization
+
+[api_token](../README.md#api_token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details
@@ -740,7 +1082,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_member**
-> WTMember update_member(id, pick_wt_member_member_idor_first_name_or_last_name_or_membership_tier_idor_points_accrued_or_mobile_number_or_email_or_birthday)
+> WTMember update_member(id, wt_member_update_params)
 
 Update Member
 
@@ -750,8 +1092,8 @@ Update Member
 
 ```python
 import wallet
-from wallet.models.pick_wt_member_member_idor_first_name_or_last_name_or_membership_tier_idor_points_accrued_or_mobile_number_or_email_or_birthday import PickWTMemberMemberIDOrFirstNameOrLastNameOrMembershipTierIDOrPointsAccruedOrMobileNumberOrEmailOrBirthday
 from wallet.models.wt_member import WTMember
+from wallet.models.wt_member_update_params import WTMemberUpdateParams
 from wallet.rest import ApiException
 from pprint import pprint
 
@@ -777,11 +1119,11 @@ with wallet.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = wallet.ClubMembersApi(api_client)
     id = 'id_example' # str | 
-    pick_wt_member_member_idor_first_name_or_last_name_or_membership_tier_idor_points_accrued_or_mobile_number_or_email_or_birthday = wallet.PickWTMemberMemberIDOrFirstNameOrLastNameOrMembershipTierIDOrPointsAccruedOrMobileNumberOrEmailOrBirthday() # PickWTMemberMemberIDOrFirstNameOrLastNameOrMembershipTierIDOrPointsAccruedOrMobileNumberOrEmailOrBirthday | 
+    wt_member_update_params = wallet.WTMemberUpdateParams() # WTMemberUpdateParams | 
 
     try:
         # Update Member
-        api_response = api_instance.update_member(id, pick_wt_member_member_idor_first_name_or_last_name_or_membership_tier_idor_points_accrued_or_mobile_number_or_email_or_birthday)
+        api_response = api_instance.update_member(id, wt_member_update_params)
         print("The response of ClubMembersApi->update_member:\n")
         pprint(api_response)
     except Exception as e:
@@ -796,7 +1138,7 @@ with wallet.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  | 
- **pick_wt_member_member_idor_first_name_or_last_name_or_membership_tier_idor_points_accrued_or_mobile_number_or_email_or_birthday** | [**PickWTMemberMemberIDOrFirstNameOrLastNameOrMembershipTierIDOrPointsAccruedOrMobileNumberOrEmailOrBirthday**](PickWTMemberMemberIDOrFirstNameOrLastNameOrMembershipTierIDOrPointsAccruedOrMobileNumberOrEmailOrBirthday.md)|  | 
+ **wt_member_update_params** | [**WTMemberUpdateParams**](WTMemberUpdateParams.md)|  | 
 
 ### Return type
 

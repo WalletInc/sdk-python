@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**from_tier_id** | **str** |  | 
-**to_tier_id** | **str** |  | 
+**from_tier_id** | **object** |  | 
+**to_tier_id** | **object** |  | 
 
 ## Example
 

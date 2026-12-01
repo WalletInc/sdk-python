@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**moved_at_save** | **float** |  | 
-**moved_by_purchases_since** | **float** |  | 
-**moved_again_since_left_alone** | **float** |  | 
+**moved_at_save** | **object** |  | 
+**moved_by_purchases_since** | **object** |  | 
+**moved_again_since_left_alone** | **object** |  | 
 **discount_uses** | **object** | Discount uses at the higher tier, by the members being moved back, since the threshold was saved. They are kept, never charged back. | 
-**reverted** | **float** |  | 
+**reverted** | **object** |  | 
 **threshold_restored_to** | **object** |  | 
 **new_version_id** | **object** |  | 
 

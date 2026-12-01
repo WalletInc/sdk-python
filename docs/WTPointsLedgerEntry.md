@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | 
+**id** | **object** |  | 
 **entry_type** | [**WTPointsLedgerEntryType**](WTPointsLedgerEntryType.md) |  | 
 **points** | **object** | Signed: positive adds to the balance, negative takes from it. | 
-**source** | **str** |  | 
+**source** | **object** |  | 
 **source_label** | **object** | A plain-words label for &#x60;source&#x60;, ready to show. | 
-**created_at** | **datetime** |  | 
+**created_at** | **object** |  | 
 **employee_name** | **object** |  | 
 **reason** | **object** |  | 
 **eligible_amount_cents** | **object** |  | 

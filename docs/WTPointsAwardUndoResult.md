@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**points_reversed** | **float** |  | 
-**balance** | **float** |  | 
+**points_reversed** | **object** |  | 
+**balance** | **object** |  | 
 **tier_reverted** | [**WTPointsAwardUndoResultTierReverted**](WTPointsAwardUndoResultTierReverted.md) |  | 
-**replayed** | **bool** |  | 
+**replayed** | **object** |  | 
 
 ## Example
 

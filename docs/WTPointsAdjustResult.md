@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**entry_id** | **str** |  | 
-**balance** | **float** |  | 
-**replayed** | **bool** |  | 
+**entry_id** | **object** |  | 
+**balance** | **object** |  | 
+**replayed** | **object** |  | 
 
 ## Example
 

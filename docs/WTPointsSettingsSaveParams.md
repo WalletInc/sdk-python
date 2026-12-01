@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**earning_enabled** | **bool** |  | 
+**earning_enabled** | **object** |  | 
 **points_per_dollar** | **object** |  | 
 **award_cap_cents** | **object** |  | 
 

@@ -6,14 +6,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **skipped** | [**WTPointsSkipReason**](WTPointsSkipReason.md) | Present only when nothing was awarded; the other fields are then absent. | [optional] 
-**entry_id** | **str** |  | [optional] 
-**points_awarded** | **float** |  | [optional] 
-**balance** | **float** |  | [optional] 
-**lifetime_earned** | **float** |  | [optional] 
-**earned12_months** | **float** |  | [optional] 
+**entry_id** | **object** |  | [optional] 
+**points_awarded** | **object** |  | [optional] 
+**balance** | **object** |  | [optional] 
+**lifetime_earned** | **object** |  | [optional] 
+**earned12_months** | **object** |  | [optional] 
 **previous_tier_id** | **object** |  | [optional] 
 **new_tier_id** | **object** |  | [optional] 
-**tier_changed** | **bool** |  | [optional] 
+**tier_changed** | **object** |  | [optional] 
 **new_tier_name** | **object** | The new tier&#39;s name, set only when the award moved the member up a tier. | [optional] 
 **replayed** | **object** | True when this answer repeats an earlier award with the same idempotency key. | [optional] 
 

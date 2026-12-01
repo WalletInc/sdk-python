@@ -6,8 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **results** | **object** |  | 
-**length** | **float** |  | 
-**total** | **float** |  | 
+**length** | **object** |  | 
+**total** | **object** |  | 
 
 ## Example
 

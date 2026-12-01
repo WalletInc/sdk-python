@@ -82,6 +82,8 @@ Name | Type | Description | Notes
 **social_twitter_url** | **object** |  | [optional] 
 **social_linked_in_url** | **object** |  | [optional] 
 **social_tik_tok_url** | **object** |  | [optional] 
+**social_spotify_url** | **object** |  | [optional] 
+**social_apple_music_url** | **object** |  | [optional] 
 **social_background_color** | **object** |  | [optional] 
 **social_font_color** | **object** |  | [optional] 
 **primary_phone_number** | **object** |  | [optional] 

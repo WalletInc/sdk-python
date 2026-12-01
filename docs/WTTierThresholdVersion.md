@@ -5,13 +5,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**version_id** | **str** |  | 
+**version_id** | **object** |  | 
 **previous_qualify_points** | **object** |  | 
 **qualify_points** | **object** |  | 
 **kind** | [**WTTierThresholdVersionKind**](WTTierThresholdVersionKind.md) |  | 
-**upgraded_at_save** | **float** |  | 
+**upgraded_at_save** | **object** |  | 
 **employee_name** | **object** |  | 
-**created_at** | **datetime** |  | 
+**created_at** | **object** |  | 
 **undone_at** | **object** |  | 
 **can_undo** | **object** | True only for the tier&#39;s current version, if it has not been undone. | 
 

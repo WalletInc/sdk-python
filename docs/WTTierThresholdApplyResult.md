@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**version_id** | **str** |  | 
-**upgraded** | **float** |  | 
+**version_id** | **object** |  | 
+**upgraded** | **object** |  | 
 
 ## Example
 
