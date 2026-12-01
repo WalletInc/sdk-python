@@ -40,6 +40,7 @@ Name | Type | Description | Notes
 **affiliate_id** | **object** |  | [optional] 
 **first_promoter_tracking_id** | **object** |  | [optional] 
 **first_promoter_affiliate_id** | **object** |  | [optional] 
+**referring_merchant_id** | **object** |  | [optional] 
 
 ## Example
 

@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T18:24:32.497Z
+    Wallet Inc. API reference.  **Spec version 2.69.1**, built 2026-12-01T20:16:09.641Z
 
     The version of the OpenAPI document: 2.69.1
     Contact: development@wallet.inc
@@ -62,8 +62,9 @@ class WTAuthenticationRegister(BaseModel):
     affiliate_id: Optional[Any] = Field(default=None, alias="affiliateID")
     first_promoter_tracking_id: Optional[Any] = Field(default=None, alias="firstPromoterTrackingID")
     first_promoter_affiliate_id: Optional[Any] = Field(default=None, alias="firstPromoterAffiliateID")
+    referring_merchant_id: Optional[Any] = Field(default=None, alias="referringMerchantID")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["firstName", "lastName", "email", "password", "hearAboutUs", "hearAboutUsDetails", "companyName", "merchantType", "streetAddress1", "streetAddress2", "city", "state", "zip", "country", "phoneNumber", "ein", "acceptedTermsVersion", "acceptedPrivacyVersion", "utm_source", "utm_medium", "utm_term", "utm_content", "utm_campaign", "utm_source_platform", "utm_creative_format", "utm_marketing_tactic", "http_referrer", "landing_page", "ga_client_id", "ga_measurement_id", "ads_consent_declined", "recaptcha_token", "affiliateID", "firstPromoterTrackingID", "firstPromoterAffiliateID"]
+    __properties: ClassVar[List[str]] = ["firstName", "lastName", "email", "password", "hearAboutUs", "hearAboutUsDetails", "companyName", "merchantType", "streetAddress1", "streetAddress2", "city", "state", "zip", "country", "phoneNumber", "ein", "acceptedTermsVersion", "acceptedPrivacyVersion", "utm_source", "utm_medium", "utm_term", "utm_content", "utm_campaign", "utm_source_platform", "utm_creative_format", "utm_marketing_tactic", "http_referrer", "landing_page", "ga_client_id", "ga_measurement_id", "ads_consent_declined", "recaptcha_token", "affiliateID", "firstPromoterTrackingID", "firstPromoterAffiliateID", "referringMerchantID"]
 
     model_config = {
         "populate_by_name": True,
@@ -286,6 +287,11 @@ class WTAuthenticationRegister(BaseModel):
         if self.first_promoter_affiliate_id is None and "first_promoter_affiliate_id" in self.model_fields_set:
             _dict['firstPromoterAffiliateID'] = None
 
+        # set to None if referring_merchant_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.referring_merchant_id is None and "referring_merchant_id" in self.model_fields_set:
+            _dict['referringMerchantID'] = None
+
         return _dict
 
     @classmethod
@@ -332,7 +338,8 @@ class WTAuthenticationRegister(BaseModel):
             "recaptcha_token": obj.get("recaptcha_token"),
             "affiliateID": obj.get("affiliateID"),
             "firstPromoterTrackingID": obj.get("firstPromoterTrackingID"),
-            "firstPromoterAffiliateID": obj.get("firstPromoterAffiliateID")
+            "firstPromoterAffiliateID": obj.get("firstPromoterAffiliateID"),
+            "referringMerchantID": obj.get("referringMerchantID")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
