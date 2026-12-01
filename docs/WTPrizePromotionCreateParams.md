@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **no_restricted_items_attested** | **object** |  | [optional] 
 **sponsor_terms_accepted** | **object** |  | [optional] 
 **sponsor_legal_name** | **object** |  | [optional] 
+**free_play_location** | **object** |  | [optional] 
+**payment_design_id** | **object** |  | [optional] 
 **per_guest_play_limit** | **object** |  | 
 **play_limit_period** | [**WTPrizeGamePlayLimitPeriod**](WTPrizeGamePlayLimitPeriod.md) |  | 
 **start_date** | **object** |  | 

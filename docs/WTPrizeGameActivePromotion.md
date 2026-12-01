@@ -8,10 +8,13 @@ Name | Type | Description | Notes
 **active** | **object** |  | 
 **promotion_id** | **object** |  | [optional] 
 **game_type** | [**WTPrizeGameType**](WTPrizeGameType.md) |  | [optional] 
+**trigger_type** | [**WTPrizeGameTrigger**](WTPrizeGameTrigger.md) |  | [optional] 
 **sponsor_name** | **object** |  | [optional] 
 **sponsor_legal_name** | **object** |  | [optional] 
 **sponsor_address** | **object** |  | [optional] 
 **sponsor_state** | **object** |  | [optional] 
+**is_platform_sponsor** | **object** |  | [optional] 
+**free_play_location** | **object** |  | [optional] 
 **title** | **object** |  | [optional] 
 **odds_disclosure** | **object** |  | [optional] 
 **minimum_age** | **object** |  | [optional] 
