@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **strip_color** | **object** |  | [optional] 
 **logo_url** | **object** |  | [optional] 
 **icon_url** | **object** |  | [optional] 
+**banner_image_url** | **object** |  | [optional] 
 
 ## Example
 
