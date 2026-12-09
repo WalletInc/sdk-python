@@ -18,6 +18,7 @@ Method | HTTP request | Description
 [**fetch_dynamic_voucher_with_voucher_id**](InteractionsApi.md#fetch_dynamic_voucher_with_voucher_id) | **GET** /wallet/dynamicVoucher/{voucherID} | Get dynamic voucher
 [**fetch_guest_order**](InteractionsApi.md#fetch_guest_order) | **GET** /wallet/payments/order/{id} | Fetch a guest order receipt (KAN-802)
 [**fetch_member_information**](InteractionsApi.md#fetch_member_information) | **GET** /wallet/member | Get member information
+[**fetch_prize_game_states**](InteractionsApi.md#fetch_prize_game_states) | **GET** /wallet/prizeGame/states | Check the state of prize games a guest&#39;s device remembers Whether each game is upcoming, running or ended, so the wallet home can drop a card for a game the merchant ended early. Takes up to 10 \&quot;PP\&quot; game ids, comma-separated; anything else is ignored. A game that no longer exists reads as \&quot;ended\&quot;. This is a status check: it records no page view.
 [**fetch_static_voucher_with_voucher_id**](InteractionsApi.md#fetch_static_voucher_with_voucher_id) | **GET** /wallet/staticVoucher/{voucherID} | Get static voucher
 [**fetch_wallet_page_with_token**](InteractionsApi.md#fetch_wallet_page_with_token) | **POST** /wallet/page/token | Get page (token-scoped)
 [**fetch_wallet_payment_objects_with_token**](InteractionsApi.md#fetch_wallet_payment_objects_with_token) | **POST** /wallet/paymentObject/token | Get payment objects (token-scoped)
@@ -999,6 +1000,74 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Ok |  -  |
 **401** | Authentication Failed |  -  |
+**422** | Validation Failed |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **fetch_prize_game_states**
+> List[WTPrizeGameStateEntry] fetch_prize_game_states(ids)
+
+Check the state of prize games a guest's device remembers Whether each game is upcoming, running or ended, so the wallet home can drop a card for a game the merchant ended early. Takes up to 10 \"PP\" game ids, comma-separated; anything else is ignored. A game that no longer exists reads as \"ended\". This is a status check: it records no page view.
+
+### Example
+
+
+```python
+import wallet
+from wallet.models.wt_prize_game_state_entry import WTPrizeGameStateEntry
+from wallet.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.wall.et
+# See configuration.py for a list of all supported configuration parameters.
+configuration = wallet.Configuration(
+    host = "https://api.wall.et"
+)
+
+
+# Enter a context with an instance of the API client
+with wallet.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = wallet.InteractionsApi(api_client)
+    ids = 'PPa1b2c3d4e5,PPf6g7h8i9j0' # str | Comma-separated \"PP\" game ids, at most 10
+
+    try:
+        # Check the state of prize games a guest's device remembers Whether each game is upcoming, running or ended, so the wallet home can drop a card for a game the merchant ended early. Takes up to 10 \"PP\" game ids, comma-separated; anything else is ignored. A game that no longer exists reads as \"ended\". This is a status check: it records no page view.
+        api_response = api_instance.fetch_prize_game_states(ids)
+        print("The response of InteractionsApi->fetch_prize_game_states:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling InteractionsApi->fetch_prize_game_states: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ids** | **str**| Comma-separated \&quot;PP\&quot; game ids, at most 10 | 
+
+### Return type
+
+[**List[WTPrizeGameStateEntry]**](WTPrizeGameStateEntry.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
 **422** | Validation Failed |  -  |
 **500** | Internal Server Error |  -  |
 

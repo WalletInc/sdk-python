@@ -559,6 +559,8 @@ docs/WTPrizeGamePlayRequest.md
 docs/WTPrizeGamePlayResult.md
 docs/WTPrizeGamePlayResultOutcome.md
 docs/WTPrizeGamePlayResultPrize.md
+docs/WTPrizeGameState.md
+docs/WTPrizeGameStateEntry.md
 docs/WTPrizeGameTrigger.md
 docs/WTPrizeGameType.md
 docs/WTPrizeItemRules.md
@@ -1275,6 +1277,8 @@ test/test_wt_prize_game_play_request.py
 test/test_wt_prize_game_play_result.py
 test/test_wt_prize_game_play_result_outcome.py
 test/test_wt_prize_game_play_result_prize.py
+test/test_wt_prize_game_state.py
+test/test_wt_prize_game_state_entry.py
 test/test_wt_prize_game_trigger.py
 test/test_wt_prize_game_type.py
 test/test_wt_prize_item_rules.py
@@ -1982,6 +1986,8 @@ wallet/models/wt_prize_game_play_request.py
 wallet/models/wt_prize_game_play_result.py
 wallet/models/wt_prize_game_play_result_outcome.py
 wallet/models/wt_prize_game_play_result_prize.py
+wallet/models/wt_prize_game_state.py
+wallet/models/wt_prize_game_state_entry.py
 wallet/models/wt_prize_game_trigger.py
 wallet/models/wt_prize_game_type.py
 wallet/models/wt_prize_item_rules.py
