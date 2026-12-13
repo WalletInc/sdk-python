@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **email** | **str** |  | 
+**recaptcha_token** | **str** |  | [optional] 
 
 ## Example
 
