@@ -50,6 +50,7 @@ Name | Type | Description | Notes
 **is_dining** | **object** |  | [optional] 
 **is_lounges** | **object** |  | [optional] 
 **is_map_directions** | **object** |  | [optional] 
+**business_hours** | [**AmenityHours**](AmenityHours.md) |  | [optional] 
 **is_donation_enabled** | **object** |  | [optional] 
 **donation_label** | [**WTWalletConfigurationSaveWalletRecordDonationLabel**](WTWalletConfigurationSaveWalletRecordDonationLabel.md) |  | [optional] 
 **is_link_book** | **object** |  | [optional] 

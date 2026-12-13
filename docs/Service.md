@@ -16,6 +16,13 @@ Name | Type | Description | Notes
 **order_number** | **object** |  | 
 **media_url** | **object** |  | [optional] 
 **additional_info_url** | **object** |  | [optional] 
+**action_type** | [**AmenityActionType**](AmenityActionType.md) |  | [optional] 
+**photos** | **object** |  | [optional] 
+**badge** | [**AmenityBadge**](AmenityBadge.md) |  | [optional] 
+**show_from** | **object** |  | [optional] 
+**show_until** | **object** |  | [optional] 
+**duration_minutes** | **object** |  | [optional] 
+**is_price_from** | **object** |  | [optional] 
 **price_amount** | **object** |  | [optional] 
 **currency** | **object** |  | [optional] 
 **is_buyable** | **object** |  | [optional] 

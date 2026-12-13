@@ -50,6 +50,7 @@ Name | Type | Description | Notes
 **is_dining** | **object** |  | 
 **is_lounges** | **object** |  | 
 **is_map_directions** | **object** |  | 
+**business_hours** | [**AmenityHours**](AmenityHours.md) |  | [optional] 
 **is_donation_enabled** | **object** |  | 
 **donation_label** | [**WTWalletConfigurationSaveWalletRecordDonationLabel**](WTWalletConfigurationSaveWalletRecordDonationLabel.md) |  | [optional] 
 **is_link_book** | **object** |  | 
@@ -109,6 +110,7 @@ Name | Type | Description | Notes
 **desktop_frame_background_color** | **object** |  | [optional] 
 **desktop_frame_background_image_url** | **object** |  | [optional] 
 **desktop_frame_byline** | **object** |  | [optional] 
+**open_now** | [**AmenityOpenNow**](AmenityOpenNow.md) |  | [optional] 
 **id** | **str** |  | 
 **created_at** | **object** |  | 
 **updated_at** | **object** |  | 

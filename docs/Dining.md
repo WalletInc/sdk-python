@@ -11,10 +11,21 @@ Name | Type | Description | Notes
 **order_number** | **object** |  | 
 **media_url** | **object** |  | [optional] 
 **additional_info_url** | **object** |  | [optional] 
+**action_type** | [**AmenityActionType**](AmenityActionType.md) |  | [optional] 
+**photos** | **object** |  | [optional] 
+**badge** | [**AmenityBadge**](AmenityBadge.md) |  | [optional] 
+**show_from** | **object** |  | [optional] 
+**show_until** | **object** |  | [optional] 
+**hours** | [**AmenityHours**](AmenityHours.md) |  | [optional] 
+**cuisine** | **object** |  | [optional] 
+**price_level** | **object** |  | [optional] 
+**dress_code** | [**DiningDressCode**](DiningDressCode.md) |  | [optional] 
+**menu_url** | **object** |  | [optional] 
 **id** | [**AmenityId**](AmenityId.md) |  | 
 **created_at** | **object** |  | 
 **updated_at** | **object** |  | 
 **is_active** | **object** |  | 
+**open_now** | [**AmenityOpenNow**](AmenityOpenNow.md) |  | [optional] 
 **merchant_id** | **str** |  | 
 
 ## Example

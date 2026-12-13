@@ -11,6 +11,17 @@ Name | Type | Description | Notes
 **order_number** | **int** |  | 
 **media_url** | **str** |  | [optional] 
 **additional_info_url** | **object** |  | [optional] 
+**action_type** | [**AmenityActionType**](AmenityActionType.md) |  | [optional] 
+**photos** | **object** |  | [optional] 
+**badge** | [**AmenityBadge**](AmenityBadge.md) |  | [optional] 
+**show_from** | **object** |  | [optional] 
+**show_until** | **object** |  | [optional] 
+**sleeps** | **object** |  | [optional] 
+**bed_type** | **object** |  | [optional] 
+**room_size** | **object** |  | [optional] 
+**room_size_unit** | [**RoomRateRoomSizeUnit**](RoomRateRoomSizeUnit.md) |  | [optional] 
+**room_amenities** | **object** |  | [optional] 
+**is_price_from** | **bool** |  | [optional] 
 
 ## Example
 

@@ -14,7 +14,7 @@ Method | HTTP request | Description
 [**fetch_prize_promotions**](PrizesApi.md#fetch_prize_promotions) | **GET** /v2/prizePromotions/all | List the merchant&#39;s prize-game promotions
 [**restore_advertisement_credit**](PrizesApi.md#restore_advertisement_credit) | **PATCH** /v2/payment/advertisementCredit/{id} | Restore Prize
 [**update_advertisement_credit**](PrizesApi.md#update_advertisement_credit) | **PUT** /v2/payment/advertisementCredit/{id} | Update Prize
-[**update_prize_promotion**](PrizesApi.md#update_prize_promotion) | **PUT** /v2/prizePromotions/{promotionID} | Update a prize-game promotion Deactivate a promotion or bring its end date forward.
+[**update_prize_promotion**](PrizesApi.md#update_prize_promotion) | **PUT** /v2/prizePromotions/{promotionID} | Update a prize-game promotion Deactivate a promotion, bring its end date forward, or rename it. A rename changes only the title, is recorded with who made it and when, and moves the Official Rules \&quot;last updated\&quot; date.
 
 
 # **archive_advertisement_credit**
@@ -820,7 +820,7 @@ Name | Type | Description  | Notes
 # **update_prize_promotion**
 > WTPrizePromotion update_prize_promotion(promotion_id, wt_prize_promotion_update_params)
 
-Update a prize-game promotion Deactivate a promotion or bring its end date forward.
+Update a prize-game promotion Deactivate a promotion, bring its end date forward, or rename it. A rename changes only the title, is recorded with who made it and when, and moves the Official Rules \"last updated\" date.
 
 ### Example
 
@@ -858,7 +858,7 @@ with wallet.ApiClient(configuration) as api_client:
     wt_prize_promotion_update_params = wallet.WTPrizePromotionUpdateParams() # WTPrizePromotionUpdateParams | 
 
     try:
-        # Update a prize-game promotion Deactivate a promotion or bring its end date forward.
+        # Update a prize-game promotion Deactivate a promotion, bring its end date forward, or rename it. A rename changes only the title, is recorded with who made it and when, and moves the Official Rules \"last updated\" date.
         api_response = api_instance.update_prize_promotion(promotion_id, wt_prize_promotion_update_params)
         print("The response of PrizesApi->update_prize_promotion:\n")
         pprint(api_response)

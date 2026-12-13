@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **url** | **str** |  | 
 **media_url** | **str** |  | [optional] 
 **published_date** | **datetime** |  | [optional] 
+**is_pinned** | **bool** |  | [optional] 
 
 ## Example
 

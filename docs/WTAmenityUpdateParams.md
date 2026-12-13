@@ -11,6 +11,14 @@ Name | Type | Description | Notes
 **order_number** | **int** |  | 
 **media_url** | **str** |  | [optional] 
 **additional_info_url** | **object** |  | [optional] 
+**action_type** | [**AmenityActionType**](AmenityActionType.md) |  | [optional] 
+**photos** | **object** |  | [optional] 
+**badge** | [**AmenityBadge**](AmenityBadge.md) |  | [optional] 
+**show_from** | **object** |  | [optional] 
+**show_until** | **object** |  | [optional] 
+**hours** | [**AmenityHours**](AmenityHours.md) |  | [optional] 
+**location** | **object** |  | [optional] 
+**access** | [**AmenityAccess**](AmenityAccess.md) |  | [optional] 
 
 ## Example
 

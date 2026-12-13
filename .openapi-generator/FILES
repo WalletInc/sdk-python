@@ -14,7 +14,12 @@ docs/AdvertisementCreditBroadcast.md
 docs/AdvertisementCreditScan.md
 docs/AmenitiesApi.md
 docs/Amenity.md
+docs/AmenityAccess.md
+docs/AmenityActionType.md
+docs/AmenityBadge.md
+docs/AmenityHours.md
 docs/AmenityId.md
+docs/AmenityOpenNow.md
 docs/Announcement.md
 docs/AppToPersonA2PRegistrationApi.md
 docs/AppleWalletSubscribersApi.md
@@ -59,6 +64,7 @@ docs/CreateStaticVoucherCampaignWithVoucherWithCSV.md
 docs/CustomerApi.md
 docs/Dining.md
 docs/DiningApi.md
+docs/DiningDressCode.md
 docs/Document.md
 docs/DuplicateRowFound.md
 docs/DynamicVoucher.md
@@ -105,6 +111,7 @@ docs/ForbiddenRequest.md
 docs/ForeignKeyDoesNotExist.md
 docs/GalleryApi.md
 docs/Gaming.md
+docs/GamingAgeLimit.md
 docs/GamingApi.md
 docs/GiftCardsApi.md
 docs/GoogleWalletSubscribersApi.md
@@ -275,6 +282,7 @@ docs/Response.md
 docs/Role.md
 docs/RoleAuditLog.md
 docs/RoomRate.md
+docs/RoomRateRoomSizeUnit.md
 docs/RoomRatesApi.md
 docs/SMSMessagesApi.md
 docs/SMSSubscribersApi.md
@@ -336,6 +344,7 @@ docs/WTAdvertisementCreditCreateParams.md
 docs/WTAdvertisementCreditScan.md
 docs/WTAdvertisementCreditUpdateParams.md
 docs/WTAgeRestriction.md
+docs/WTAmenityAccess.md
 docs/WTAmenityCreateParams.md
 docs/WTAmenityUpdateParams.md
 docs/WTAndroidKeystoreResponse.md
@@ -392,6 +401,7 @@ docs/WTCustomerSearchByPhoneNumber.md
 docs/WTDiningCreateParams.md
 docs/WTDiningUpdateParams.md
 docs/WTDisclosureBasis.md
+docs/WTDressCode.md
 docs/WTDynamicVoucher.md
 docs/WTDynamicVoucherCreateParams.md
 docs/WTDynamicVoucherRedemption.md
@@ -445,6 +455,9 @@ docs/WTGuestCreatePaymentIntentResponse.md
 docs/WTGuestDonationRequest.md
 docs/WTGuestDonationRequestType.md
 docs/WTGuestOrderReceipt.md
+docs/WTHours.md
+docs/WTHoursSpecialDate.md
+docs/WTHoursWindow.md
 docs/WTImageGridCreateParams.md
 docs/WTImageGridUpdateParams.md
 docs/WTImportConsentBasis.md
@@ -456,6 +469,9 @@ docs/WTInfoGenesisLookupRequestErrors.md
 docs/WTInfoGenesisRecordFilterParameters.md
 docs/WTInfoGenesisRoutingIDs.md
 docs/WTInfoGenesisUniquePostingIDs.md
+docs/WTItemActionType.md
+docs/WTItemBadge.md
+docs/WTItemPhoto.md
 docs/WTLeadFiConsumerProfile.md
 docs/WTLeadFiConsumerProfileAddress.md
 docs/WTLeadFiConsumerProfileAssets.md
@@ -516,6 +532,7 @@ docs/WTMessageInstance.md
 docs/WTMessageType.md
 docs/WTNewsArticleCreateParams.md
 docs/WTNewsArticleUpdateParams.md
+docs/WTOpenNow.md
 docs/WTOptInList.md
 docs/WTOptInListCreationParams.md
 docs/WTOrder.md
@@ -600,8 +617,10 @@ docs/WTRelatedItemUsage.md
 docs/WTRelatedItems.md
 docs/WTRelatedItemsUpdate.md
 docs/WTRole.md
+docs/WTRoomAmenity.md
 docs/WTRoomRateCreateParams.md
 docs/WTRoomRateUpdateParams.md
+docs/WTRoomSizeUnit.md
 docs/WTSMSAcquirePhoneNumber.md
 docs/WTSMSImportOptInListSubscribers.md
 docs/WTSMSImportedListCreate.md
@@ -657,6 +676,7 @@ docs/WTTrafficClass.md
 docs/WTTwilioRequestAuthyCode.md
 docs/WTTwilioVerifyAuthyCode.md
 docs/WTTwilioVerifyAuthyCodeResponse.md
+docs/WTVenueAgeLimit.md
 docs/WTVideoCreateParams.md
 docs/WTVideoOrientation.md
 docs/WTVideoPlaybackSource.md
@@ -721,7 +741,12 @@ test/test_advertisement_credit_broadcast.py
 test/test_advertisement_credit_scan.py
 test/test_amenities_api.py
 test/test_amenity.py
+test/test_amenity_access.py
+test/test_amenity_action_type.py
+test/test_amenity_badge.py
+test/test_amenity_hours.py
 test/test_amenity_id.py
+test/test_amenity_open_now.py
 test/test_announcement.py
 test/test_api_keys_api.py
 test/test_app_to_person_a2_p_registration_api.py
@@ -767,6 +792,7 @@ test/test_csp_violation_summary_row.py
 test/test_customer_api.py
 test/test_dining.py
 test/test_dining_api.py
+test/test_dining_dress_code.py
 test/test_document.py
 test/test_duplicate_row_found.py
 test/test_dynamic_voucher.py
@@ -813,6 +839,7 @@ test/test_forbidden_request.py
 test/test_foreign_key_does_not_exist.py
 test/test_gallery_api.py
 test/test_gaming.py
+test/test_gaming_age_limit.py
 test/test_gaming_api.py
 test/test_gift_cards_api.py
 test/test_google_wallet_subscribers_api.py
@@ -983,6 +1010,7 @@ test/test_response.py
 test/test_role.py
 test/test_role_audit_log.py
 test/test_room_rate.py
+test/test_room_rate_room_size_unit.py
 test/test_room_rates_api.py
 test/test_save_merchant_credit_payment_design_request.py
 test/test_save_ticket_settings_request.py
@@ -1054,6 +1082,7 @@ test/test_wt_advertisement_credit_create_params.py
 test/test_wt_advertisement_credit_scan.py
 test/test_wt_advertisement_credit_update_params.py
 test/test_wt_age_restriction.py
+test/test_wt_amenity_access.py
 test/test_wt_amenity_create_params.py
 test/test_wt_amenity_update_params.py
 test/test_wt_android_keystore_response.py
@@ -1110,6 +1139,7 @@ test/test_wt_customer_search_by_phone_number.py
 test/test_wt_dining_create_params.py
 test/test_wt_dining_update_params.py
 test/test_wt_disclosure_basis.py
+test/test_wt_dress_code.py
 test/test_wt_dynamic_voucher.py
 test/test_wt_dynamic_voucher_create_params.py
 test/test_wt_dynamic_voucher_redemption.py
@@ -1163,6 +1193,9 @@ test/test_wt_guest_create_payment_intent_response.py
 test/test_wt_guest_donation_request.py
 test/test_wt_guest_donation_request_type.py
 test/test_wt_guest_order_receipt.py
+test/test_wt_hours.py
+test/test_wt_hours_special_date.py
+test/test_wt_hours_window.py
 test/test_wt_image_grid_create_params.py
 test/test_wt_image_grid_update_params.py
 test/test_wt_import_consent_basis.py
@@ -1174,6 +1207,9 @@ test/test_wt_info_genesis_lookup_request_errors.py
 test/test_wt_info_genesis_record_filter_parameters.py
 test/test_wt_info_genesis_routing_ids.py
 test/test_wt_info_genesis_unique_posting_ids.py
+test/test_wt_item_action_type.py
+test/test_wt_item_badge.py
+test/test_wt_item_photo.py
 test/test_wt_lead_fi_consumer_profile.py
 test/test_wt_lead_fi_consumer_profile_address.py
 test/test_wt_lead_fi_consumer_profile_assets.py
@@ -1234,6 +1270,7 @@ test/test_wt_message_instance.py
 test/test_wt_message_type.py
 test/test_wt_news_article_create_params.py
 test/test_wt_news_article_update_params.py
+test/test_wt_open_now.py
 test/test_wt_opt_in_list.py
 test/test_wt_opt_in_list_creation_params.py
 test/test_wt_order.py
@@ -1315,8 +1352,10 @@ test/test_wt_related_item_usage.py
 test/test_wt_related_items.py
 test/test_wt_related_items_update.py
 test/test_wt_role.py
+test/test_wt_room_amenity.py
 test/test_wt_room_rate_create_params.py
 test/test_wt_room_rate_update_params.py
+test/test_wt_room_size_unit.py
 test/test_wt_segment_advisory.py
 test/test_wt_segment_advisory_recommend.py
 test/test_wt_segment_estimate.py
@@ -1359,6 +1398,7 @@ test/test_wt_traffic_class.py
 test/test_wt_twilio_request_authy_code.py
 test/test_wt_twilio_verify_authy_code.py
 test/test_wt_twilio_verify_authy_code_response.py
+test/test_wt_venue_age_limit.py
 test/test_wt_video_create_params.py
 test/test_wt_video_orientation.py
 test/test_wt_video_playback_source.py
@@ -1494,7 +1534,12 @@ wallet/models/advertisement_credit.py
 wallet/models/advertisement_credit_broadcast.py
 wallet/models/advertisement_credit_scan.py
 wallet/models/amenity.py
+wallet/models/amenity_access.py
+wallet/models/amenity_action_type.py
+wallet/models/amenity_badge.py
+wallet/models/amenity_hours.py
 wallet/models/amenity_id.py
+wallet/models/amenity_open_now.py
 wallet/models/announcement.py
 wallet/models/applicable_terminals.py
 wallet/models/assistant.py
@@ -1530,6 +1575,7 @@ wallet/models/create_static_voucher_campaign.py
 wallet/models/create_static_voucher_campaign_with_voucher_with_csv.py
 wallet/models/csp_violation_summary_row.py
 wallet/models/dining.py
+wallet/models/dining_dress_code.py
 wallet/models/document.py
 wallet/models/duplicate_row_found.py
 wallet/models/dynamic_voucher.py
@@ -1571,6 +1617,7 @@ wallet/models/fetch_static_vouchers_page200_response.py
 wallet/models/forbidden_request.py
 wallet/models/foreign_key_does_not_exist.py
 wallet/models/gaming.py
+wallet/models/gaming_age_limit.py
 wallet/models/help_desk_request.py
 wallet/models/image_grid.py
 wallet/models/import_tickets_request.py
@@ -1711,6 +1758,7 @@ wallet/models/response.py
 wallet/models/role.py
 wallet/models/role_audit_log.py
 wallet/models/room_rate.py
+wallet/models/room_rate_room_size_unit.py
 wallet/models/save_merchant_credit_payment_design_request.py
 wallet/models/save_ticket_settings_request.py
 wallet/models/service.py
@@ -1763,6 +1811,7 @@ wallet/models/wt_advertisement_credit_create_params.py
 wallet/models/wt_advertisement_credit_scan.py
 wallet/models/wt_advertisement_credit_update_params.py
 wallet/models/wt_age_restriction.py
+wallet/models/wt_amenity_access.py
 wallet/models/wt_amenity_create_params.py
 wallet/models/wt_amenity_update_params.py
 wallet/models/wt_android_keystore_response.py
@@ -1819,6 +1868,7 @@ wallet/models/wt_customer_search_by_phone_number.py
 wallet/models/wt_dining_create_params.py
 wallet/models/wt_dining_update_params.py
 wallet/models/wt_disclosure_basis.py
+wallet/models/wt_dress_code.py
 wallet/models/wt_dynamic_voucher.py
 wallet/models/wt_dynamic_voucher_create_params.py
 wallet/models/wt_dynamic_voucher_redemption.py
@@ -1872,6 +1922,9 @@ wallet/models/wt_guest_create_payment_intent_response.py
 wallet/models/wt_guest_donation_request.py
 wallet/models/wt_guest_donation_request_type.py
 wallet/models/wt_guest_order_receipt.py
+wallet/models/wt_hours.py
+wallet/models/wt_hours_special_date.py
+wallet/models/wt_hours_window.py
 wallet/models/wt_image_grid_create_params.py
 wallet/models/wt_image_grid_update_params.py
 wallet/models/wt_import_consent_basis.py
@@ -1883,6 +1936,9 @@ wallet/models/wt_info_genesis_lookup_request_errors.py
 wallet/models/wt_info_genesis_record_filter_parameters.py
 wallet/models/wt_info_genesis_routing_ids.py
 wallet/models/wt_info_genesis_unique_posting_ids.py
+wallet/models/wt_item_action_type.py
+wallet/models/wt_item_badge.py
+wallet/models/wt_item_photo.py
 wallet/models/wt_lead_fi_consumer_profile.py
 wallet/models/wt_lead_fi_consumer_profile_address.py
 wallet/models/wt_lead_fi_consumer_profile_assets.py
@@ -1943,6 +1999,7 @@ wallet/models/wt_message_instance.py
 wallet/models/wt_message_type.py
 wallet/models/wt_news_article_create_params.py
 wallet/models/wt_news_article_update_params.py
+wallet/models/wt_open_now.py
 wallet/models/wt_opt_in_list.py
 wallet/models/wt_opt_in_list_creation_params.py
 wallet/models/wt_order.py
@@ -2024,8 +2081,10 @@ wallet/models/wt_related_item_usage.py
 wallet/models/wt_related_items.py
 wallet/models/wt_related_items_update.py
 wallet/models/wt_role.py
+wallet/models/wt_room_amenity.py
 wallet/models/wt_room_rate_create_params.py
 wallet/models/wt_room_rate_update_params.py
+wallet/models/wt_room_size_unit.py
 wallet/models/wt_segment_advisory.py
 wallet/models/wt_segment_advisory_recommend.py
 wallet/models/wt_segment_estimate.py
@@ -2068,6 +2127,7 @@ wallet/models/wt_traffic_class.py
 wallet/models/wt_twilio_request_authy_code.py
 wallet/models/wt_twilio_verify_authy_code.py
 wallet/models/wt_twilio_verify_authy_code_response.py
+wallet/models/wt_venue_age_limit.py
 wallet/models/wt_video_create_params.py
 wallet/models/wt_video_orientation.py
 wallet/models/wt_video_playback_source.py

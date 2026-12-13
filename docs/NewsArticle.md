@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **url** | **object** |  | 
 **media_url** | **object** |  | [optional] 
 **published_date** | **object** |  | [optional] 
+**is_pinned** | **object** |  | [optional] 
 **id** | [**AmenityId**](AmenityId.md) |  | 
 **page_id** | **object** |  | [optional] 
 **created_at** | **object** |  | 

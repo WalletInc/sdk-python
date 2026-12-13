@@ -35,6 +35,7 @@ Name | Type | Description | Notes
 **is_active** | **object** |  | 
 **total_prize_pool_value** | **object** |  | 
 **odds_disclosure** | **object** |  | 
+**rules_updated_at** | **object** |  | [optional] 
 
 ## Example
 

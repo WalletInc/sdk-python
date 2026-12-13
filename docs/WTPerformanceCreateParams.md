@@ -10,6 +10,12 @@ Name | Type | Description | Notes
 **start_date_time** | **datetime** |  | 
 **price** | **object** |  | 
 **url** | **object** |  | 
+**action_type** | [**AmenityActionType**](AmenityActionType.md) |  | [optional] 
+**photos** | **object** |  | [optional] 
+**badge** | [**AmenityBadge**](AmenityBadge.md) |  | [optional] 
+**show_from** | **object** |  | [optional] 
+**show_until** | **object** |  | [optional] 
+**end_date_time** | **object** |  | [optional] 
 **order_number** | **object** |  | 
 **is_sold_out** | **object** | Denotes if the event has been sold out | 
 **media_url** | **str** |  | [optional] 

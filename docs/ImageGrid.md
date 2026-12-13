@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **media_url** | **object** |  | 
 **sequence_number** | **object** |  | 
 **is_pinned** | **object** |  | [optional] 
+**alt_text** | **object** |  | [optional] 
+**album** | **object** |  | [optional] 
 **id** | [**AmenityId**](AmenityId.md) |  | 
 **created_at** | **object** |  | 
 **updated_at** | **object** |  | 

@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **media_url** | **object** |  | 
 **sequence_number** | **int** |  | 
 **is_pinned** | **bool** |  | [optional] 
+**alt_text** | **object** |  | [optional] 
+**album** | **object** |  | [optional] 
 
 ## Example
 
