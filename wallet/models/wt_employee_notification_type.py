@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.74.2**, built 2026-12-14T00:01:50.832Z
+    Wallet Inc. API reference.  **Spec version 2.74.2**, built 2026-12-14T00:22:36.096Z
 
     The version of the OpenAPI document: 2.74.2
     Contact: development@wallet.inc
@@ -37,6 +37,8 @@ class WTEmployeeNotificationType(BaseModel):
     anyof_schema_2_validator: Optional[Any] = None
     # data type: object
     anyof_schema_3_validator: Optional[Any] = None
+    # data type: object
+    anyof_schema_4_validator: Optional[Any] = None
     if TYPE_CHECKING:
         actual_instance: Optional[Union[object]] = None
     else:
@@ -80,6 +82,12 @@ class WTEmployeeNotificationType(BaseModel):
             return v
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
+        # validate data type: object
+        try:
+            instance.anyof_schema_4_validator = v
+            return v
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
         if error_messages:
             # no match
             raise ValueError("No match found when setting the actual_instance in WTEmployeeNotificationType with anyOf schemas: object. Details: " + ", ".join(error_messages))
@@ -119,6 +127,15 @@ class WTEmployeeNotificationType(BaseModel):
             instance.anyof_schema_3_validator = json.loads(json_str)
             # assign value to actual_instance
             instance.actual_instance = instance.anyof_schema_3_validator
+            return instance
+        except (ValidationError, ValueError) as e:
+            error_messages.append(str(e))
+        # deserialize data into object
+        try:
+            # validation
+            instance.anyof_schema_4_validator = json.loads(json_str)
+            # assign value to actual_instance
+            instance.actual_instance = instance.anyof_schema_4_validator
             return instance
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
