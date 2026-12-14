@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **username** | **object** |  | 
 **password** | **object** |  | 
+**turnstile_token** | **str** |  | [optional] 
 **sso_payload** | **str** |  | 
 **sig_payload** | **str** |  | 
 

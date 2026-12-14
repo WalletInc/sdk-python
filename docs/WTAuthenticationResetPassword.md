@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **username** | **object** |  | 
 **password** | **object** |  | 
+**turnstile_token** | **str** |  | [optional] 
 **token** | **object** |  | 
 
 ## Example
