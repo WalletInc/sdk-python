@@ -5,7 +5,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T12:12:25.538Z
+    Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T16:03:03.742Z
 
     The version of the OpenAPI document: 2.75.0
     Contact: development@wallet.inc
@@ -389,6 +389,7 @@ from wallet.models.wt_authentication_check_session_token_status_response import 
 from wallet.models.wt_authentication_forgot_password import WTAuthenticationForgotPassword
 from wallet.models.wt_authentication_login_request import WTAuthenticationLoginRequest
 from wallet.models.wt_authentication_login_response import WTAuthenticationLoginResponse
+from wallet.models.wt_authentication_login_second_factor_request import WTAuthenticationLoginSecondFactorRequest
 from wallet.models.wt_authentication_register import WTAuthenticationRegister
 from wallet.models.wt_authentication_request_reset_password import WTAuthenticationRequestResetPassword
 from wallet.models.wt_authentication_reset_password import WTAuthenticationResetPassword
@@ -715,6 +716,11 @@ from wallet.models.wt_traffic_class import WTTrafficClass
 from wallet.models.wt_twilio_request_authy_code import WTTwilioRequestAuthyCode
 from wallet.models.wt_twilio_verify_authy_code import WTTwilioVerifyAuthyCode
 from wallet.models.wt_twilio_verify_authy_code_response import WTTwilioVerifyAuthyCodeResponse
+from wallet.models.wt_two_factor_code import WTTwoFactorCode
+from wallet.models.wt_two_factor_disable import WTTwoFactorDisable
+from wallet.models.wt_two_factor_recovery_codes import WTTwoFactorRecoveryCodes
+from wallet.models.wt_two_factor_setup import WTTwoFactorSetup
+from wallet.models.wt_two_factor_status import WTTwoFactorStatus
 from wallet.models.wt_venue_age_limit import WTVenueAgeLimit
 from wallet.models.wt_video_create_params import WTVideoCreateParams
 from wallet.models.wt_video_orientation import WTVideoOrientation

@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T12:12:25.538Z
+    Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T16:03:03.742Z
 
     The version of the OpenAPI document: 2.75.0
     Contact: development@wallet.inc
@@ -43,8 +43,9 @@ class WTAuthenticationLoginResponse(BaseModel):
     merchant_currency_abbreviation: Optional[Any] = Field(default=None, alias="merchantCurrencyAbbreviation")
     merchant_industry: Optional[Any] = Field(alias="merchantIndustry")
     custom_domain: Optional[Any] = Field(default=None, alias="customDomain")
+    mfa_setup_required: Optional[Any] = Field(default=None, alias="mfaSetupRequired")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "createdAt", "updatedAt", "firstName", "lastName", "username", "email", "merchantID", "employeeID", "profilePictureURL", "jobTitle", "department", "merchantName", "merchantCurrencyAbbreviation", "merchantIndustry", "customDomain"]
+    __properties: ClassVar[List[str]] = ["id", "createdAt", "updatedAt", "firstName", "lastName", "username", "email", "merchantID", "employeeID", "profilePictureURL", "jobTitle", "department", "merchantName", "merchantCurrencyAbbreviation", "merchantIndustry", "customDomain", "mfaSetupRequired"]
 
     model_config = {
         "populate_by_name": True,
@@ -172,6 +173,11 @@ class WTAuthenticationLoginResponse(BaseModel):
         if self.custom_domain is None and "custom_domain" in self.model_fields_set:
             _dict['customDomain'] = None
 
+        # set to None if mfa_setup_required (nullable) is None
+        # and model_fields_set contains the field
+        if self.mfa_setup_required is None and "mfa_setup_required" in self.model_fields_set:
+            _dict['mfaSetupRequired'] = None
+
         return _dict
 
     @classmethod
@@ -199,7 +205,8 @@ class WTAuthenticationLoginResponse(BaseModel):
             "merchantName": obj.get("merchantName"),
             "merchantCurrencyAbbreviation": obj.get("merchantCurrencyAbbreviation"),
             "merchantIndustry": obj.get("merchantIndustry"),
-            "customDomain": obj.get("customDomain")
+            "customDomain": obj.get("customDomain"),
+            "mfaSetupRequired": obj.get("mfaSetupRequired")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **merchant_currency_abbreviation** | **object** |  | [optional] 
 **merchant_industry** | **object** |  | 
 **custom_domain** | **object** |  | [optional] 
+**mfa_setup_required** | **object** |  | [optional] 
 
 ## Example
 

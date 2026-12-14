@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T12:12:25.538Z
+    Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T16:03:03.742Z
 
     The version of the OpenAPI document: 2.75.0
     Contact: development@wallet.inc
@@ -30,8 +30,9 @@ class FalsumField(BaseModel):
     name: Optional[Any] = Field(description="Name of the field")
     message: Optional[Any] = Field(description="Error message")
     value: Optional[Any] = Field(description="The provided value")
+    code: Optional[Any] = Field(default=None, description="A machine-readable reason, when the API gives one (e.g. `MFA_REQUIRED`). Branch on this, not on the message.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "message", "value"]
+    __properties: ClassVar[List[str]] = ["name", "message", "value", "code"]
 
     model_config = {
         "populate_by_name": True,
@@ -94,6 +95,11 @@ class FalsumField(BaseModel):
         if self.value is None and "value" in self.model_fields_set:
             _dict['value'] = None
 
+        # set to None if code (nullable) is None
+        # and model_fields_set contains the field
+        if self.code is None and "code" in self.model_fields_set:
+            _dict['code'] = None
+
         return _dict
 
     @classmethod
@@ -108,7 +114,8 @@ class FalsumField(BaseModel):
         _obj = cls.model_validate({
             "name": obj.get("name"),
             "message": obj.get("message"),
-            "value": obj.get("value")
+            "value": obj.get("value"),
+            "code": obj.get("code")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **message** | **object** |  | 
 **fields** | **object** |  | 
+**mfa_challenge** | **object** | Two-factor sign-in only: the single-use challenge to send to &#x60;POST /authentication/login/mfa&#x60; with the code | [optional] 
 
 ## Example
 

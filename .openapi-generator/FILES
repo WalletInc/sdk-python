@@ -353,6 +353,7 @@ docs/WTAuthenticationCheckSessionTokenStatusResponse.md
 docs/WTAuthenticationForgotPassword.md
 docs/WTAuthenticationLoginRequest.md
 docs/WTAuthenticationLoginResponse.md
+docs/WTAuthenticationLoginSecondFactorRequest.md
 docs/WTAuthenticationRegister.md
 docs/WTAuthenticationRequestResetPassword.md
 docs/WTAuthenticationResetPassword.md
@@ -679,6 +680,11 @@ docs/WTTrafficClass.md
 docs/WTTwilioRequestAuthyCode.md
 docs/WTTwilioVerifyAuthyCode.md
 docs/WTTwilioVerifyAuthyCodeResponse.md
+docs/WTTwoFactorCode.md
+docs/WTTwoFactorDisable.md
+docs/WTTwoFactorRecoveryCodes.md
+docs/WTTwoFactorSetup.md
+docs/WTTwoFactorStatus.md
 docs/WTVenueAgeLimit.md
 docs/WTVideoCreateParams.md
 docs/WTVideoOrientation.md
@@ -1094,6 +1100,7 @@ test/test_wt_authentication_check_session_token_status_response.py
 test/test_wt_authentication_forgot_password.py
 test/test_wt_authentication_login_request.py
 test/test_wt_authentication_login_response.py
+test/test_wt_authentication_login_second_factor_request.py
 test/test_wt_authentication_register.py
 test/test_wt_authentication_request_reset_password.py
 test/test_wt_authentication_reset_password.py
@@ -1404,6 +1411,11 @@ test/test_wt_traffic_class.py
 test/test_wt_twilio_request_authy_code.py
 test/test_wt_twilio_verify_authy_code.py
 test/test_wt_twilio_verify_authy_code_response.py
+test/test_wt_two_factor_code.py
+test/test_wt_two_factor_disable.py
+test/test_wt_two_factor_recovery_codes.py
+test/test_wt_two_factor_setup.py
+test/test_wt_two_factor_status.py
 test/test_wt_venue_age_limit.py
 test/test_wt_video_create_params.py
 test/test_wt_video_orientation.py
@@ -1826,6 +1838,7 @@ wallet/models/wt_authentication_check_session_token_status_response.py
 wallet/models/wt_authentication_forgot_password.py
 wallet/models/wt_authentication_login_request.py
 wallet/models/wt_authentication_login_response.py
+wallet/models/wt_authentication_login_second_factor_request.py
 wallet/models/wt_authentication_register.py
 wallet/models/wt_authentication_request_reset_password.py
 wallet/models/wt_authentication_reset_password.py
@@ -2136,6 +2149,11 @@ wallet/models/wt_traffic_class.py
 wallet/models/wt_twilio_request_authy_code.py
 wallet/models/wt_twilio_verify_authy_code.py
 wallet/models/wt_twilio_verify_authy_code_response.py
+wallet/models/wt_two_factor_code.py
+wallet/models/wt_two_factor_disable.py
+wallet/models/wt_two_factor_recovery_codes.py
+wallet/models/wt_two_factor_setup.py
+wallet/models/wt_two_factor_status.py
 wallet/models/wt_venue_age_limit.py
 wallet/models/wt_video_create_params.py
 wallet/models/wt_video_orientation.py

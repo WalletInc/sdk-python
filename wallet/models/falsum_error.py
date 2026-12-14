@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T12:12:25.538Z
+    Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T16:03:03.742Z
 
     The version of the OpenAPI document: 2.75.0
     Contact: development@wallet.inc
@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,8 +29,9 @@ class FalsumError(BaseModel):
     """ # noqa: E501
     message: Optional[Any]
     fields: Optional[Any]
+    mfa_challenge: Optional[Any] = Field(default=None, description="Two-factor sign-in only: the single-use challenge to send to `POST /authentication/login/mfa` with the code", alias="mfaChallenge")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["message", "fields"]
+    __properties: ClassVar[List[str]] = ["message", "fields", "mfaChallenge"]
 
     model_config = {
         "populate_by_name": True,
@@ -88,6 +89,11 @@ class FalsumError(BaseModel):
         if self.fields is None and "fields" in self.model_fields_set:
             _dict['fields'] = None
 
+        # set to None if mfa_challenge (nullable) is None
+        # and model_fields_set contains the field
+        if self.mfa_challenge is None and "mfa_challenge" in self.model_fields_set:
+            _dict['mfaChallenge'] = None
+
         return _dict
 
     @classmethod
@@ -101,7 +107,8 @@ class FalsumError(BaseModel):
 
         _obj = cls.model_validate({
             "message": obj.get("message"),
-            "fields": obj.get("fields")
+            "fields": obj.get("fields"),
+            "mfaChallenge": obj.get("mfaChallenge")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

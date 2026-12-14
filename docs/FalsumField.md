@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **name** | **object** | Name of the field | 
 **message** | **object** | Error message | 
 **value** | **object** | The provided value | 
+**code** | **object** | A machine-readable reason, when the API gives one (e.g. &#x60;MFA_REQUIRED&#x60;). Branch on this, not on the message. | [optional] 
 
 ## Example
 
