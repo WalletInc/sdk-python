@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-15T15:29:32.533Z
+    Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-15T20:04:03.987Z
 
     The version of the OpenAPI document: 2.75.0
     Contact: development@wallet.inc
@@ -628,7 +628,7 @@ class InteractionsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> str:
+    ) -> object:
         """Download a representative's Virtual Business Card
 
 
@@ -665,7 +665,8 @@ class InteractionsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "str",
+            '200': "object",
+            '404': "NotFound",
             '422': "FalsumError",
             '500': "InternalServerError500",
         }
@@ -696,7 +697,7 @@ class InteractionsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[str]:
+    ) -> ApiResponse[object]:
         """Download a representative's Virtual Business Card
 
 
@@ -733,7 +734,8 @@ class InteractionsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "str",
+            '200': "object",
+            '404': "NotFound",
             '422': "FalsumError",
             '500': "InternalServerError500",
         }
@@ -801,7 +803,8 @@ class InteractionsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "str",
+            '200': "object",
+            '404': "NotFound",
             '422': "FalsumError",
             '500': "InternalServerError500",
         }

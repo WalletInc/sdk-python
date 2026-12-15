@@ -171,7 +171,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_employee_v_card**
-> str create_employee_v_card(id)
+> object create_employee_v_card(id)
 
 Download a representative's Virtual Business Card
 
@@ -216,7 +216,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**str**
+**object**
 
 ### Authorization
 
@@ -232,6 +232,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Ok |  -  |
+**404** | Not Found |  -  |
 **422** | Validation Failed |  -  |
 **500** | Internal Server Error |  -  |
 
