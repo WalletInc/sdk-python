@@ -684,6 +684,7 @@ docs/WTTwoFactorCode.md
 docs/WTTwoFactorDisable.md
 docs/WTTwoFactorRecoveryCodes.md
 docs/WTTwoFactorSetup.md
+docs/WTTwoFactorSetupRequest.md
 docs/WTTwoFactorStatus.md
 docs/WTVenueAgeLimit.md
 docs/WTVideoCreateParams.md
@@ -1415,6 +1416,7 @@ test/test_wt_two_factor_code.py
 test/test_wt_two_factor_disable.py
 test/test_wt_two_factor_recovery_codes.py
 test/test_wt_two_factor_setup.py
+test/test_wt_two_factor_setup_request.py
 test/test_wt_two_factor_status.py
 test/test_wt_venue_age_limit.py
 test/test_wt_video_create_params.py
@@ -2153,6 +2155,7 @@ wallet/models/wt_two_factor_code.py
 wallet/models/wt_two_factor_disable.py
 wallet/models/wt_two_factor_recovery_codes.py
 wallet/models/wt_two_factor_setup.py
+wallet/models/wt_two_factor_setup_request.py
 wallet/models/wt_two_factor_status.py
 wallet/models/wt_venue_age_limit.py
 wallet/models/wt_video_create_params.py

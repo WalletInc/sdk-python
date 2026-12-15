@@ -534,7 +534,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **two_factor_setup**
-> WTTwoFactorSetup two_factor_setup()
+> WTTwoFactorSetup two_factor_setup(wt_two_factor_setup_request=wt_two_factor_setup_request)
 
 Start two-factor setup
 
@@ -545,6 +545,7 @@ Start two-factor setup
 ```python
 import wallet
 from wallet.models.wt_two_factor_setup import WTTwoFactorSetup
+from wallet.models.wt_two_factor_setup_request import WTTwoFactorSetupRequest
 from wallet.rest import ApiException
 from pprint import pprint
 
@@ -569,10 +570,11 @@ configuration.api_key['api_token'] = os.environ["API_KEY"]
 with wallet.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = wallet.AuthenticationApi(api_client)
+    wt_two_factor_setup_request = wallet.WTTwoFactorSetupRequest() # WTTwoFactorSetupRequest |  (optional)
 
     try:
         # Start two-factor setup
-        api_response = api_instance.two_factor_setup()
+        api_response = api_instance.two_factor_setup(wt_two_factor_setup_request=wt_two_factor_setup_request)
         print("The response of AuthenticationApi->two_factor_setup:\n")
         pprint(api_response)
     except Exception as e:
@@ -583,7 +585,10 @@ with wallet.ApiClient(configuration) as api_client:
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **wt_two_factor_setup_request** | [**WTTwoFactorSetupRequest**](WTTwoFactorSetupRequest.md)|  | [optional] 
 
 ### Return type
 
@@ -595,7 +600,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

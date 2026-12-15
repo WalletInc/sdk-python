@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-14T16:03:03.742Z
+    Wallet Inc. API reference.  **Spec version 2.75.0**, built 2026-12-15T15:29:32.533Z
 
     The version of the OpenAPI document: 2.75.0
     Contact: development@wallet.inc
@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import StrictStr
+from typing import Optional
 from wallet.models.employee import Employee
 from wallet.models.login_status200_response import LoginStatus200Response
 from wallet.models.wt_authentication_login_request import WTAuthenticationLoginRequest
@@ -28,6 +29,7 @@ from wallet.models.wt_two_factor_code import WTTwoFactorCode
 from wallet.models.wt_two_factor_disable import WTTwoFactorDisable
 from wallet.models.wt_two_factor_recovery_codes import WTTwoFactorRecoveryCodes
 from wallet.models.wt_two_factor_setup import WTTwoFactorSetup
+from wallet.models.wt_two_factor_setup_request import WTTwoFactorSetupRequest
 from wallet.models.wt_two_factor_status import WTTwoFactorStatus
 
 from wallet.api_client import ApiClient, RequestSerialized
@@ -1973,6 +1975,7 @@ class AuthenticationApi:
     @validate_call
     def two_factor_setup(
         self,
+        wt_two_factor_setup_request: Optional[WTTwoFactorSetupRequest] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1989,6 +1992,8 @@ class AuthenticationApi:
         """Start two-factor setup
 
 
+        :param wt_two_factor_setup_request:
+        :type wt_two_factor_setup_request: WTTwoFactorSetupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2012,6 +2017,7 @@ class AuthenticationApi:
         """ # noqa: E501
 
         _param = self._two_factor_setup_serialize(
+            wt_two_factor_setup_request=wt_two_factor_setup_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2038,6 +2044,7 @@ class AuthenticationApi:
     @validate_call
     def two_factor_setup_with_http_info(
         self,
+        wt_two_factor_setup_request: Optional[WTTwoFactorSetupRequest] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2054,6 +2061,8 @@ class AuthenticationApi:
         """Start two-factor setup
 
 
+        :param wt_two_factor_setup_request:
+        :type wt_two_factor_setup_request: WTTwoFactorSetupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2077,6 +2086,7 @@ class AuthenticationApi:
         """ # noqa: E501
 
         _param = self._two_factor_setup_serialize(
+            wt_two_factor_setup_request=wt_two_factor_setup_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2103,6 +2113,7 @@ class AuthenticationApi:
     @validate_call
     def two_factor_setup_without_preload_content(
         self,
+        wt_two_factor_setup_request: Optional[WTTwoFactorSetupRequest] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2119,6 +2130,8 @@ class AuthenticationApi:
         """Start two-factor setup
 
 
+        :param wt_two_factor_setup_request:
+        :type wt_two_factor_setup_request: WTTwoFactorSetupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2142,6 +2155,7 @@ class AuthenticationApi:
         """ # noqa: E501
 
         _param = self._two_factor_setup_serialize(
+            wt_two_factor_setup_request=wt_two_factor_setup_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2163,6 +2177,7 @@ class AuthenticationApi:
 
     def _two_factor_setup_serialize(
         self,
+        wt_two_factor_setup_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2186,6 +2201,8 @@ class AuthenticationApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if wt_two_factor_setup_request is not None:
+            _body_params = wt_two_factor_setup_request
 
 
         # set the HTTP header `Accept`
@@ -2195,6 +2212,19 @@ class AuthenticationApi:
             ]
         )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
 
         # authentication setting
         _auth_settings: List[str] = [
