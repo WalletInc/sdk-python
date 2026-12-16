@@ -1347,7 +1347,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **identify_item**
-> object identify_item(item_id, is_refresh=is_refresh, phone_verification_token=phone_verification_token, referrer=referrer)
+> object identify_item(item_id, is_refresh=is_refresh, phone_verification_token=phone_verification_token, referrer=referrer, home_template=home_template)
 
 Identify item
 
@@ -1374,10 +1374,11 @@ with wallet.ApiClient(configuration) as api_client:
     is_refresh = True # bool |  (optional)
     phone_verification_token = 'phone_verification_token_example' # str |  (optional)
     referrer = 'referrer_example' # str |  (optional)
+    home_template = 'home_template_example' # str | KAN-1353: the admin preview's home layout. Only \"creator\" has an effect (the home read then carries CreatorHome before the merchant saves the template); any other value is ignored. (optional)
 
     try:
         # Identify item
-        api_response = api_instance.identify_item(item_id, is_refresh=is_refresh, phone_verification_token=phone_verification_token, referrer=referrer)
+        api_response = api_instance.identify_item(item_id, is_refresh=is_refresh, phone_verification_token=phone_verification_token, referrer=referrer, home_template=home_template)
         print("The response of InteractionsApi->identify_item:\n")
         pprint(api_response)
     except Exception as e:
@@ -1395,6 +1396,7 @@ Name | Type | Description  | Notes
  **is_refresh** | **bool**|  | [optional] 
  **phone_verification_token** | **str**|  | [optional] 
  **referrer** | **str**|  | [optional] 
+ **home_template** | **str**| KAN-1353: the admin preview&#39;s home layout. Only \&quot;creator\&quot; has an effect (the home read then carries CreatorHome before the merchant saves the template); any other value is ignored. | [optional] 
 
 ### Return type
 
