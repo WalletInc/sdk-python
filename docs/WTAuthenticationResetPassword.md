@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**username** | **object** |  | 
+**username** | **object** |  | [optional] 
 **password** | **object** |  | 
-**turnstile_token** | **str** |  | [optional] 
 **token** | **object** |  | 
+**turnstile_token** | **str** |  | [optional] 
 
 ## Example
 

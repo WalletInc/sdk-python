@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.76.1**, built 2026-12-17T22:45:11.110Z
+    Wallet Inc. API reference.  **Spec version 2.76.1**, built 2026-12-17T23:42:37.301Z
 
     The version of the OpenAPI document: 2.76.1
     Contact: development@wallet.inc
@@ -31,7 +31,6 @@ from wallet.models.wt_employee_create import WTEmployeeCreate
 from wallet.models.wt_employee_create_media_file import WTEmployeeCreateMediaFile
 from wallet.models.wt_employee_peer_roles import WTEmployeePeerRoles
 from wallet.models.wt_employee_update import WTEmployeeUpdate
-from wallet.models.webpage import Webpage
 
 from wallet.api_client import ApiClient, RequestSerialized
 from wallet.api_response import ApiResponse
@@ -1996,7 +1995,7 @@ class EmployeesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> List[Webpage]:
+    ) -> object:
         """Get employee's permissions
 
 
@@ -2030,7 +2029,7 @@ class EmployeesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[Webpage]",
+            '200': "object",
             '401': "AuthError",
             '422': "FalsumError",
             '500': "InternalServerError500",
@@ -2061,7 +2060,7 @@ class EmployeesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[List[Webpage]]:
+    ) -> ApiResponse[object]:
         """Get employee's permissions
 
 
@@ -2095,7 +2094,7 @@ class EmployeesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[Webpage]",
+            '200': "object",
             '401': "AuthError",
             '422': "FalsumError",
             '500': "InternalServerError500",
@@ -2160,7 +2159,7 @@ class EmployeesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "List[Webpage]",
+            '200': "object",
             '401': "AuthError",
             '422': "FalsumError",
             '500': "InternalServerError500",

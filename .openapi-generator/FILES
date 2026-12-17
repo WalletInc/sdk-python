@@ -356,8 +356,10 @@ docs/WTAuthenticationLoginResponse.md
 docs/WTAuthenticationLoginSecondFactorRequest.md
 docs/WTAuthenticationRegister.md
 docs/WTAuthenticationRequestResetPassword.md
+docs/WTAuthenticationResendVerification.md
 docs/WTAuthenticationResetPassword.md
 docs/WTAuthenticationSSOLoginForDiscourse.md
+docs/WTAuthenticationVerifyEmail.md
 docs/WTAutoResponder.md
 docs/WTAutoResponderCreateParams.md
 docs/WTAutoResponderHit.md
@@ -1104,8 +1106,10 @@ test/test_wt_authentication_login_response.py
 test/test_wt_authentication_login_second_factor_request.py
 test/test_wt_authentication_register.py
 test/test_wt_authentication_request_reset_password.py
+test/test_wt_authentication_resend_verification.py
 test/test_wt_authentication_reset_password.py
 test/test_wt_authentication_sso_login_for_discourse.py
+test/test_wt_authentication_verify_email.py
 test/test_wt_auto_responder.py
 test/test_wt_auto_responder_create_params.py
 test/test_wt_auto_responder_hit.py
@@ -1843,8 +1847,10 @@ wallet/models/wt_authentication_login_response.py
 wallet/models/wt_authentication_login_second_factor_request.py
 wallet/models/wt_authentication_register.py
 wallet/models/wt_authentication_request_reset_password.py
+wallet/models/wt_authentication_resend_verification.py
 wallet/models/wt_authentication_reset_password.py
 wallet/models/wt_authentication_sso_login_for_discourse.py
+wallet/models/wt_authentication_verify_email.py
 wallet/models/wt_auto_responder.py
 wallet/models/wt_auto_responder_create_params.py
 wallet/models/wt_auto_responder_hit.py

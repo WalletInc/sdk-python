@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.76.1**, built 2026-12-17T22:45:11.110Z
+    Wallet Inc. API reference.  **Spec version 2.76.1**, built 2026-12-17T23:42:37.301Z
 
     The version of the OpenAPI document: 2.76.1
     Contact: development@wallet.inc
@@ -27,12 +27,12 @@ class WTAuthenticationResetPassword(BaseModel):
     """
     WTAuthenticationResetPassword
     """ # noqa: E501
-    username: Optional[Any]
+    username: Optional[Any] = None
     password: Optional[Any]
-    turnstile_token: Optional[StrictStr] = None
     token: Optional[Any]
+    turnstile_token: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["username", "password", "turnstile_token", "token"]
+    __properties: ClassVar[List[str]] = ["username", "password", "token", "turnstile_token"]
 
     model_config = {
         "populate_by_name": True,
@@ -109,8 +109,8 @@ class WTAuthenticationResetPassword(BaseModel):
         _obj = cls.model_validate({
             "username": obj.get("username"),
             "password": obj.get("password"),
-            "turnstile_token": obj.get("turnstile_token"),
-            "token": obj.get("token")
+            "token": obj.get("token"),
+            "turnstile_token": obj.get("turnstile_token")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

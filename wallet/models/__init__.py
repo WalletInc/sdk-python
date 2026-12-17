@@ -4,7 +4,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.76.1**, built 2026-12-17T22:45:11.110Z
+    Wallet Inc. API reference.  **Spec version 2.76.1**, built 2026-12-17T23:42:37.301Z
 
     The version of the OpenAPI document: 2.76.1
     Contact: development@wallet.inc
@@ -311,8 +311,10 @@ from wallet.models.wt_authentication_login_response import WTAuthenticationLogin
 from wallet.models.wt_authentication_login_second_factor_request import WTAuthenticationLoginSecondFactorRequest
 from wallet.models.wt_authentication_register import WTAuthenticationRegister
 from wallet.models.wt_authentication_request_reset_password import WTAuthenticationRequestResetPassword
+from wallet.models.wt_authentication_resend_verification import WTAuthenticationResendVerification
 from wallet.models.wt_authentication_reset_password import WTAuthenticationResetPassword
 from wallet.models.wt_authentication_sso_login_for_discourse import WTAuthenticationSSOLoginForDiscourse
+from wallet.models.wt_authentication_verify_email import WTAuthenticationVerifyEmail
 from wallet.models.wt_auto_responder import WTAutoResponder
 from wallet.models.wt_auto_responder_create_params import WTAutoResponderCreateParams
 from wallet.models.wt_auto_responder_hit import WTAutoResponderHit

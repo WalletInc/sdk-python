@@ -581,7 +581,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **load_webpages_of_employee**
-> List[Webpage] load_webpages_of_employee()
+> object load_webpages_of_employee()
 
 Get employee's permissions
 
@@ -591,7 +591,6 @@ Get employee's permissions
 
 ```python
 import wallet
-from wallet.models.webpage import Webpage
 from wallet.rest import ApiException
 from pprint import pprint
 
@@ -634,7 +633,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**List[Webpage]**](Webpage.md)
+**object**
 
 ### Authorization
 
