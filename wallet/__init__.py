@@ -5,7 +5,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-18T14:26:46.939Z
+    Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-18T14:39:08.388Z
 
     The version of the OpenAPI document: 2.76.2
     Contact: development@wallet.inc
@@ -689,9 +689,6 @@ from wallet.models.wt_static_voucher_campaign import WTStaticVoucherCampaign
 from wallet.models.wt_static_voucher_campaign_preview_messages_by_page import WTStaticVoucherCampaignPreviewMessagesByPage
 from wallet.models.wt_static_voucher_create_params import WTStaticVoucherCreateParams
 from wallet.models.wt_static_voucher_update_params import WTStaticVoucherUpdateParams
-from wallet.models.wt_super_user_active_employee import WTSuperUserActiveEmployee
-from wallet.models.wt_super_user_freeze_merchant_request import WTSuperUserFreezeMerchantRequest
-from wallet.models.wt_super_user_freeze_merchant_response import WTSuperUserFreezeMerchantResponse
 from wallet.models.wt_system_approve_phone_number import WTSystemApprovePhoneNumber
 from wallet.models.wt_system_role_create import WTSystemRoleCreate
 from wallet.models.wttcpa_filter import WTTCPAFilter

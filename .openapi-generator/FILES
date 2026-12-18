@@ -653,9 +653,6 @@ docs/WTStaticVoucherCampaign.md
 docs/WTStaticVoucherCampaignPreviewMessagesByPage.md
 docs/WTStaticVoucherCreateParams.md
 docs/WTStaticVoucherUpdateParams.md
-docs/WTSuperUserActiveEmployee.md
-docs/WTSuperUserFreezeMerchantRequest.md
-docs/WTSuperUserFreezeMerchantResponse.md
 docs/WTSystemApprovePhoneNumber.md
 docs/WTSystemRoleCreate.md
 docs/WTTCPAFilter.md
@@ -1395,9 +1392,6 @@ test/test_wt_static_voucher_campaign.py
 test/test_wt_static_voucher_campaign_preview_messages_by_page.py
 test/test_wt_static_voucher_create_params.py
 test/test_wt_static_voucher_update_params.py
-test/test_wt_super_user_active_employee.py
-test/test_wt_super_user_freeze_merchant_request.py
-test/test_wt_super_user_freeze_merchant_response.py
 test/test_wt_system_approve_phone_number.py
 test/test_wt_system_role_create.py
 test/test_wt_ticket.py
@@ -2136,9 +2130,6 @@ wallet/models/wt_static_voucher_campaign.py
 wallet/models/wt_static_voucher_campaign_preview_messages_by_page.py
 wallet/models/wt_static_voucher_create_params.py
 wallet/models/wt_static_voucher_update_params.py
-wallet/models/wt_super_user_active_employee.py
-wallet/models/wt_super_user_freeze_merchant_request.py
-wallet/models/wt_super_user_freeze_merchant_response.py
 wallet/models/wt_system_approve_phone_number.py
 wallet/models/wt_system_role_create.py
 wallet/models/wt_ticket.py
