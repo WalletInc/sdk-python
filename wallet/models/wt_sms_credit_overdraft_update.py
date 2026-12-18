@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-18T13:53:23.746Z
+    Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-18T14:26:46.939Z
 
     The version of the OpenAPI document: 2.76.2
     Contact: development@wallet.inc
@@ -28,8 +28,9 @@ class WTSmsCreditOverdraftUpdate(BaseModel):
     WTSmsCreditOverdraftUpdate
     """ # noqa: E501
     overdraft: Optional[Any] = Field(description="Segments a contracted account may go below zero, settled on its invoice. 0 for everyone else.")
+    reason: Optional[Any] = Field(default=None, description="Why. Required when Wallet staff change it; recorded in the staff activity log.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["overdraft"]
+    __properties: ClassVar[List[str]] = ["overdraft", "reason"]
 
     model_config = {
         "populate_by_name": True,
@@ -82,6 +83,11 @@ class WTSmsCreditOverdraftUpdate(BaseModel):
         if self.overdraft is None and "overdraft" in self.model_fields_set:
             _dict['overdraft'] = None
 
+        # set to None if reason (nullable) is None
+        # and model_fields_set contains the field
+        if self.reason is None and "reason" in self.model_fields_set:
+            _dict['reason'] = None
+
         return _dict
 
     @classmethod
@@ -94,7 +100,8 @@ class WTSmsCreditOverdraftUpdate(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "overdraft": obj.get("overdraft")
+            "overdraft": obj.get("overdraft"),
+            "reason": obj.get("reason")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

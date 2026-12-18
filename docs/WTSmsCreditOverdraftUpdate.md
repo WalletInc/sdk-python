@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **overdraft** | **object** | Segments a contracted account may go below zero, settled on its invoice. 0 for everyone else. | 
+**reason** | **object** | Why. Required when Wallet staff change it; recorded in the staff activity log. | [optional] 
 
 ## Example
 
