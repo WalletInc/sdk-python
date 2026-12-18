@@ -5,14 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**company_name** | **object** |  | 
-**address1** | **object** |  | 
-**address2** | **object** |  | 
-**city** | **object** |  | 
-**state** | **object** |  | 
-**country** | **object** |  | 
-**phone_number** | **object** |  | 
-**zip** | **object** |  | 
+**company_name** | **object** |  | [optional] 
+**address1** | **object** |  | [optional] 
+**address2** | **object** |  | [optional] 
+**city** | **object** |  | [optional] 
+**state** | **object** |  | [optional] 
+**country** | **object** |  | [optional] 
+**phone_number** | **object** |  | [optional] 
+**zip** | **object** |  | [optional] 
 **currency_abbreviation** | **object** |  | [optional] 
 
 ## Example

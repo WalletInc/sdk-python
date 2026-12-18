@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.76.1**, built 2026-12-17T23:42:37.301Z
+    Wallet Inc. API reference.  **Spec version 2.76.1**, built 2026-12-18T01:12:06.906Z
 
     The version of the OpenAPI document: 2.76.1
     Contact: development@wallet.inc
@@ -27,14 +27,14 @@ class WTMerchantUpdate(BaseModel):
     """
     WTMerchantUpdate
     """ # noqa: E501
-    company_name: Optional[Any] = Field(alias="companyName")
-    address1: Optional[Any]
-    address2: Optional[Any]
-    city: Optional[Any]
-    state: Optional[Any]
-    country: Optional[Any]
-    phone_number: Optional[Any] = Field(alias="phoneNumber")
-    zip: Optional[Any]
+    company_name: Optional[Any] = Field(default=None, alias="companyName")
+    address1: Optional[Any] = None
+    address2: Optional[Any] = None
+    city: Optional[Any] = None
+    state: Optional[Any] = None
+    country: Optional[Any] = None
+    phone_number: Optional[Any] = Field(default=None, alias="phoneNumber")
+    zip: Optional[Any] = None
     currency_abbreviation: Optional[Any] = Field(default=None, alias="currencyAbbreviation")
     additional_properties: Dict[str, Any] = {}
     __properties: ClassVar[List[str]] = ["companyName", "address1", "address2", "city", "state", "country", "phoneNumber", "zip", "currencyAbbreviation"]
