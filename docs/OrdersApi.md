@@ -4,7 +4,7 @@ All URIs are relative to *https://api.wall.et*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**fetch_order**](OrdersApi.md#fetch_order) | **GET** /orders/{orderId} | Fetch one of the authenticated merchant&#39;s orders by id Returns the order with its line items. 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+[**fetch_order**](OrdersApi.md#fetch_order) | **GET** /orders/{orderId} | Fetch one of the authenticated merchant&#39;s orders by id Returns the order with its line items and, for a guest checkout, how it was paid (creditAppliedCents, amountChargedCents). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
 [**fetch_ordering_settings**](OrdersApi.md#fetch_ordering_settings) | **GET** /ordering/settings | Get ordering settings
 [**list_orders**](OrdersApi.md#list_orders) | **GET** /orders | List the authenticated merchant&#39;s orders Newest first, each hydrated with its line items. Read-only receipts/status for Flow B.
 [**redact_order_donor_note**](OrdersApi.md#redact_order_donor_note) | **POST** /orders/{orderId}/donor-note/redact | Redact (soft-delete) the donor note on one of the authenticated merchant&#39;s orders KAN-862 takedown path: hides a guest-supplied tip / donation note from every surface. The original text is RETAINED server-side (soft-delete) for a possible exposure / legal review; no \&quot;[redacted]\&quot; placeholder is shown. Idempotent (an order with no note, or an already-redacted note, is a no-op). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
@@ -14,7 +14,7 @@ Method | HTTP request | Description
 # **fetch_order**
 > WTOrder fetch_order(order_id)
 
-Fetch one of the authenticated merchant's orders by id Returns the order with its line items. 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+Fetch one of the authenticated merchant's orders by id Returns the order with its line items and, for a guest checkout, how it was paid (creditAppliedCents, amountChargedCents). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
 
 ### Example
 
@@ -50,7 +50,7 @@ with wallet.ApiClient(configuration) as api_client:
     order_id = 'order_id_example' # str | 
 
     try:
-        # Fetch one of the authenticated merchant's orders by id Returns the order with its line items. 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+        # Fetch one of the authenticated merchant's orders by id Returns the order with its line items and, for a guest checkout, how it was paid (creditAppliedCents, amountChargedCents). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
         api_response = api_instance.fetch_order(order_id)
         print("The response of OrdersApi->fetch_order:\n")
         pprint(api_response)

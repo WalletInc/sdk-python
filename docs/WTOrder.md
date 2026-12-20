@@ -26,6 +26,8 @@ Name | Type | Description | Notes
 **venue_type** | [**WTMenuVenueType**](WTMenuVenueType.md) |  | [optional] 
 **venue_id** | **object** |  | [optional] 
 **venue_title** | **object** |  | [optional] 
+**credit_applied_cents** | **object** |  | [optional] 
+**amount_charged_cents** | **object** |  | [optional] 
 **line_items** | **object** |  | 
 
 ## Example

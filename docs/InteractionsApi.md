@@ -16,6 +16,7 @@ Method | HTTP request | Description
 [**fetch_all_static_vouchers_associated_with_customer_with_voucher_id**](InteractionsApi.md#fetch_all_static_vouchers_associated_with_customer_with_voucher_id) | **GET** /wallet/staticVoucher/all | Get a customer&#39;s static vouchers on the basis of a given voucher ID
 [**fetch_customer_tickets_with_token**](InteractionsApi.md#fetch_customer_tickets_with_token) | **POST** /wallet/tickets/fetchCustomerTicketsWithToken | Get a customer&#39;s upcoming tickets via phone verification token
 [**fetch_dynamic_voucher_with_voucher_id**](InteractionsApi.md#fetch_dynamic_voucher_with_voucher_id) | **GET** /wallet/dynamicVoucher/{voucherID} | Get dynamic voucher
+[**fetch_guest_available_credit**](InteractionsApi.md#fetch_guest_available_credit) | **POST** /wallet/payments/availableCredit | The guest&#39;s store credit available at checkout (KAN-1575)
 [**fetch_guest_order**](InteractionsApi.md#fetch_guest_order) | **GET** /wallet/payments/order/{id} | Fetch a guest order receipt (KAN-802)
 [**fetch_member_information**](InteractionsApi.md#fetch_member_information) | **GET** /wallet/member | Get member information
 [**fetch_prize_game_states**](InteractionsApi.md#fetch_prize_game_states) | **GET** /wallet/prizeGame/states | Check the state of prize games a guest&#39;s device remembers Whether each game is upcoming, running or ended, so the wallet home can drop a card for a game the merchant ended early. Takes up to 10 \&quot;PP\&quot; game ids, comma-separated; anything else is ignored. A game that no longer exists reads as \&quot;ended\&quot;. This is a status check: it records no page view.
@@ -26,6 +27,7 @@ Method | HTTP request | Description
 [**identify_item**](InteractionsApi.md#identify_item) | **GET** /wallet/item/identify/{itemID} | Identify item
 [**play_prize_game**](InteractionsApi.md#play_prize_game) | **POST** /wallet/prizeGame/play | Play a prize game Server-authoritative instant-win play (KAN-307): the server decides win/lose and the prize with a crypto-grade RNG, enforces the per-guest play limit and prize inventory, records the audited play with its odds snapshot, and on a win issues the prize into the guest&#39;s My Prizes via the existing Prize (Advertisement Credit) scan path. Requires the OTP-verified phone token; carries NO payment surface of any kind (plays are always free).
 [**price_guest_cart**](InteractionsApi.md#price_guest_cart) | **POST** /wallet/cart/price | Price a guest&#39;s cart
+[**release_guest_checkout**](InteractionsApi.md#release_guest_checkout) | **POST** /wallet/payments/releaseCheckout | Close an unpaid guest checkout (KAN-1575)
 [**request_merchant_url_redirect**](InteractionsApi.md#request_merchant_url_redirect) | **POST** /wallet/merchantURL/{itemID} | Request Merchant URL
 [**subscribe_email**](InteractionsApi.md#subscribe_email) | **POST** /wallet/subscribeEmail | Create email subscriber
 [**subscribe_sms**](InteractionsApi.md#subscribe_sms) | **POST** /wallet/subscribeSms | Create sms subscriber
@@ -854,6 +856,75 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **fetch_guest_available_credit**
+> WTGuestAvailableCredit fetch_guest_available_credit(wt_guest_available_credit_request)
+
+The guest's store credit available at checkout (KAN-1575)
+
+### Example
+
+
+```python
+import wallet
+from wallet.models.wt_guest_available_credit import WTGuestAvailableCredit
+from wallet.models.wt_guest_available_credit_request import WTGuestAvailableCreditRequest
+from wallet.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.wall.et
+# See configuration.py for a list of all supported configuration parameters.
+configuration = wallet.Configuration(
+    host = "https://api.wall.et"
+)
+
+
+# Enter a context with an instance of the API client
+with wallet.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = wallet.InteractionsApi(api_client)
+    wt_guest_available_credit_request = wallet.WTGuestAvailableCreditRequest() # WTGuestAvailableCreditRequest | 
+
+    try:
+        # The guest's store credit available at checkout (KAN-1575)
+        api_response = api_instance.fetch_guest_available_credit(wt_guest_available_credit_request)
+        print("The response of InteractionsApi->fetch_guest_available_credit:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling InteractionsApi->fetch_guest_available_credit: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **wt_guest_available_credit_request** | [**WTGuestAvailableCreditRequest**](WTGuestAvailableCreditRequest.md)|  | 
+
+### Return type
+
+[**WTGuestAvailableCredit**](WTGuestAvailableCredit.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**422** | Validation Failed |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **fetch_guest_order**
 > WTGuestOrderReceipt fetch_guest_order(id, phone_verification_token)
 
@@ -1540,6 +1611,75 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**WTCartQuote**](WTCartQuote.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**422** | Validation Failed |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **release_guest_checkout**
+> WTGuestReleaseCheckout release_guest_checkout(wt_guest_release_checkout_request)
+
+Close an unpaid guest checkout (KAN-1575)
+
+### Example
+
+
+```python
+import wallet
+from wallet.models.wt_guest_release_checkout import WTGuestReleaseCheckout
+from wallet.models.wt_guest_release_checkout_request import WTGuestReleaseCheckoutRequest
+from wallet.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.wall.et
+# See configuration.py for a list of all supported configuration parameters.
+configuration = wallet.Configuration(
+    host = "https://api.wall.et"
+)
+
+
+# Enter a context with an instance of the API client
+with wallet.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = wallet.InteractionsApi(api_client)
+    wt_guest_release_checkout_request = wallet.WTGuestReleaseCheckoutRequest() # WTGuestReleaseCheckoutRequest | 
+
+    try:
+        # Close an unpaid guest checkout (KAN-1575)
+        api_response = api_instance.release_guest_checkout(wt_guest_release_checkout_request)
+        print("The response of InteractionsApi->release_guest_checkout:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling InteractionsApi->release_guest_checkout: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **wt_guest_release_checkout_request** | [**WTGuestReleaseCheckoutRequest**](WTGuestReleaseCheckoutRequest.md)|  | 
+
+### Return type
+
+[**WTGuestReleaseCheckout**](WTGuestReleaseCheckout.md)
 
 ### Authorization
 

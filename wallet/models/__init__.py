@@ -4,7 +4,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-19T05:20:29.373Z
+    Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-20T15:41:05.134Z
 
     The version of the OpenAPI document: 2.76.2
     Contact: development@wallet.inc
@@ -408,11 +408,15 @@ from wallet.models.wt_gift_card_purchase_request import WTGiftCardPurchaseReques
 from wallet.models.wt_gift_claim_request import WTGiftClaimRequest
 from wallet.models.wt_google_pass_style import WTGooglePassStyle
 from wallet.models.wt_guest_amount_breakdown import WTGuestAmountBreakdown
+from wallet.models.wt_guest_available_credit import WTGuestAvailableCredit
+from wallet.models.wt_guest_available_credit_request import WTGuestAvailableCreditRequest
 from wallet.models.wt_guest_create_payment_intent_request import WTGuestCreatePaymentIntentRequest
 from wallet.models.wt_guest_create_payment_intent_response import WTGuestCreatePaymentIntentResponse
 from wallet.models.wt_guest_donation_request import WTGuestDonationRequest
 from wallet.models.wt_guest_donation_request_type import WTGuestDonationRequestType
 from wallet.models.wt_guest_order_receipt import WTGuestOrderReceipt
+from wallet.models.wt_guest_release_checkout import WTGuestReleaseCheckout
+from wallet.models.wt_guest_release_checkout_request import WTGuestReleaseCheckoutRequest
 from wallet.models.wt_hours import WTHours
 from wallet.models.wt_hours_special_date import WTHoursSpecialDate
 from wallet.models.wt_hours_window import WTHoursWindow

@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-19T05:20:29.373Z
+    Wallet Inc. API reference.  **Spec version 2.76.2**, built 2026-12-20T15:41:05.134Z
 
     The version of the OpenAPI document: 2.76.2
     Contact: development@wallet.inc
@@ -53,9 +53,11 @@ class Order(BaseModel):
     venue_type: Optional[WTMenuVenueType] = Field(default=None, alias="venueType")
     venue_id: Optional[Any] = Field(default=None, alias="venueID")
     venue_title: Optional[Any] = Field(default=None, alias="venueTitle")
+    credit_applied_cents: Optional[Any] = Field(default=None, alias="creditAppliedCents")
+    amount_charged_cents: Optional[Any] = Field(default=None, alias="amountChargedCents")
     line_items: Optional[Any] = Field(alias="lineItems")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "createdAt", "updatedAt", "merchantID", "memberID", "mobileNumber", "status", "currency", "amountTotal", "stripeCheckoutSessionID", "stripePaymentIntentID", "stripeChargeID", "receiptURL", "acquisitionSource", "shareId", "donorNote", "ageRequirement", "idCheckRequired", "venueType", "venueID", "venueTitle", "lineItems"]
+    __properties: ClassVar[List[str]] = ["id", "createdAt", "updatedAt", "merchantID", "memberID", "mobileNumber", "status", "currency", "amountTotal", "stripeCheckoutSessionID", "stripePaymentIntentID", "stripeChargeID", "receiptURL", "acquisitionSource", "shareId", "donorNote", "ageRequirement", "idCheckRequired", "venueType", "venueID", "venueTitle", "creditAppliedCents", "amountChargedCents", "lineItems"]
 
     model_config = {
         "populate_by_name": True,
@@ -195,6 +197,16 @@ class Order(BaseModel):
         if self.venue_title is None and "venue_title" in self.model_fields_set:
             _dict['venueTitle'] = None
 
+        # set to None if credit_applied_cents (nullable) is None
+        # and model_fields_set contains the field
+        if self.credit_applied_cents is None and "credit_applied_cents" in self.model_fields_set:
+            _dict['creditAppliedCents'] = None
+
+        # set to None if amount_charged_cents (nullable) is None
+        # and model_fields_set contains the field
+        if self.amount_charged_cents is None and "amount_charged_cents" in self.model_fields_set:
+            _dict['amountChargedCents'] = None
+
         # set to None if line_items (nullable) is None
         # and model_fields_set contains the field
         if self.line_items is None and "line_items" in self.model_fields_set:
@@ -233,6 +245,8 @@ class Order(BaseModel):
             "venueType": WTMenuVenueType.from_dict(obj["venueType"]) if obj.get("venueType") is not None else None,
             "venueID": obj.get("venueID"),
             "venueTitle": obj.get("venueTitle"),
+            "creditAppliedCents": obj.get("creditAppliedCents"),
+            "amountChargedCents": obj.get("amountChargedCents"),
             "lineItems": obj.get("lineItems")
         })
         # store additional fields in additional_properties
