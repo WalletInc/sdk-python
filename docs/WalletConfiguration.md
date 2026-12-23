@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **header_background_color** | **object** |  | 
 **header_button_color** | **object** |  | 
 **header_style** | [**WTWalletHeaderStyle**](WTWalletHeaderStyle.md) |  | [optional] 
+**menu_style** | [**WTWalletMenuStyle**](WTWalletMenuStyle.md) |  | [optional] 
+**menu_section_colors** | [**WTWalletMenuSectionColors**](WTWalletMenuSectionColors.md) |  | [optional] 
 **page_background_color** | **object** |  | [optional] 
 **card_background_color** | **object** |  | [optional] 
 **card_text_color** | **object** |  | [optional] 

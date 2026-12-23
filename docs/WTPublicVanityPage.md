@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **company_logo_url** | **str** |  | [optional] 
 **header_background_color** | **str** |  | [optional] 
 **header_style** | [**WTWalletHeaderStyle**](WTWalletHeaderStyle.md) |  | [optional] 
+**menu_style** | [**WTWalletMenuStyle**](WTWalletMenuStyle.md) |  | [optional] 
+**menu_section_colors** | [**WTWalletMenuSectionColors**](WTWalletMenuSectionColors.md) |  | [optional] 
 **mobile_app_icon_url** | **str** |  | [optional] 
 **android_sha256_fingerprint** | **object** |  | [optional] 
 **is_call** | **bool** |  | [optional] 

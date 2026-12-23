@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**message** | **object** |  | 
 **code** | **object** |  | 
+**message** | **object** |  | 
 **status** | **object** |  | 
 
 ## Example

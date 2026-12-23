@@ -55,7 +55,6 @@ docs/ChatCompletionMessageToolCallFunction.md
 docs/ClaimTicketRequest.md
 docs/ClubMembersApi.md
 docs/ContentStatus.md
-docs/CountClaimedComps200Response.md
 docs/CountriesApi.md
 docs/CreateFile200Response.md
 docs/CreateRunOnThreadRequest.md
@@ -119,6 +118,7 @@ docs/HelpDeskApi.md
 docs/HelpDeskRequest.md
 docs/ImageGrid.md
 docs/ImportExportApi.md
+docs/ImportTicketsFromFile409Response.md
 docs/ImportTicketsRequest.md
 docs/ImportedList.md
 docs/ImportedListRecipient.md
@@ -136,7 +136,6 @@ docs/LedgerEntryTransactionType.md
 docs/LinkBook.md
 docs/LinkBookSection.md
 docs/LoginStatus200Response.md
-docs/LoginStatus200ResponseAnyOf.md
 docs/Lounge.md
 docs/LoungeApi.md
 docs/MSAnalyticsMemberCountPartitionedByDate.md
@@ -291,6 +290,7 @@ docs/SSOptInSource.md
 docs/SSOutboundStatuses.md
 docs/SaveMerchantCreditPaymentDesignRequest.md
 docs/SaveTicketSettingsRequest.md
+docs/SeatCount.md
 docs/Service.md
 docs/ServicesApi.md
 docs/SetDefaultPaymentMethodRequest.md
@@ -426,6 +426,8 @@ docs/WTEmployee.md
 docs/WTEmployeeAPIKey.md
 docs/WTEmployeeAPIKeyCreateParams.md
 docs/WTEmployeeAPIKeyUpdateParams.md
+docs/WTEmployeeAlertServiceCreate.md
+docs/WTEmployeeAlertStatus.md
 docs/WTEmployeeCreate.md
 docs/WTEmployeeCreateDocument.md
 docs/WTEmployeeCreateMediaFile.md
@@ -669,6 +671,7 @@ docs/WTTCPAPrivacyRequestForMerchantMerchantID.md
 docs/WTTCPAPrivacyRequestResult.md
 docs/WTTicket.md
 docs/WTTicketCreateParams.md
+docs/WTTicketImportStarted.md
 docs/WTTicketReachStats.md
 docs/WTTicketUpdateParams.md
 docs/WTTierThresholdApplyResult.md
@@ -710,6 +713,8 @@ docs/WTWalletConfigurationSaveWalletRecordSmsOptInSourceID.md
 docs/WTWalletCornerStyle.md
 docs/WTWalletHeaderStyle.md
 docs/WTWalletItemRedemption.md
+docs/WTWalletMenuSectionColors.md
+docs/WTWalletMenuStyle.md
 docs/WTWalletObjectPrefixCounts.md
 docs/WTWalletOrdering.md
 docs/WTWalletPageView.md
@@ -795,7 +800,6 @@ test/test_chat_completion_message_tool_call_function.py
 test/test_claim_ticket_request.py
 test/test_club_members_api.py
 test/test_content_status.py
-test/test_count_claimed_comps200_response.py
 test/test_countries_api.py
 test/test_create_file200_response.py
 test/test_create_run_on_thread_request.py
@@ -860,6 +864,7 @@ test/test_help_desk_api.py
 test/test_help_desk_request.py
 test/test_image_grid.py
 test/test_import_export_api.py
+test/test_import_tickets_from_file409_response.py
 test/test_import_tickets_request.py
 test/test_imported_list.py
 test/test_imported_list_recipient.py
@@ -877,7 +882,6 @@ test/test_ledger_entry_transaction_type.py
 test/test_link_book.py
 test/test_link_book_section.py
 test/test_login_status200_response.py
-test/test_login_status200_response_any_of.py
 test/test_lounge.py
 test/test_lounge_api.py
 test/test_media_file.py
@@ -1027,6 +1031,7 @@ test/test_room_rate_room_size_unit.py
 test/test_room_rates_api.py
 test/test_save_merchant_credit_payment_design_request.py
 test/test_save_ticket_settings_request.py
+test/test_seat_count.py
 test/test_service.py
 test/test_services_api.py
 test/test_set_default_payment_method_request.py
@@ -1174,6 +1179,8 @@ test/test_wt_email_subscriber_create_params.py
 test/test_wt_email_subscriber_create_params_wallet_ui.py
 test/test_wt_email_subscriber_update_params.py
 test/test_wt_employee.py
+test/test_wt_employee_alert_service_create.py
+test/test_wt_employee_alert_status.py
 test/test_wt_employee_api_key.py
 test/test_wt_employee_api_key_create_params.py
 test/test_wt_employee_api_key_update_params.py
@@ -1404,6 +1411,7 @@ test/test_wt_system_approve_phone_number.py
 test/test_wt_system_role_create.py
 test/test_wt_ticket.py
 test/test_wt_ticket_create_params.py
+test/test_wt_ticket_import_started.py
 test/test_wt_ticket_reach_stats.py
 test/test_wt_ticket_update_params.py
 test/test_wt_tier_threshold_apply_result.py
@@ -1445,6 +1453,8 @@ test/test_wt_wallet_configuration_save_wallet_record_sms_opt_in_source_id.py
 test/test_wt_wallet_corner_style.py
 test/test_wt_wallet_header_style.py
 test/test_wt_wallet_item_redemption.py
+test/test_wt_wallet_menu_section_colors.py
+test/test_wt_wallet_menu_style.py
 test/test_wt_wallet_object_prefix_counts.py
 test/test_wt_wallet_ordering.py
 test/test_wt_wallet_page_view.py
@@ -1594,7 +1604,6 @@ wallet/models/chat_completion_message_tool_call.py
 wallet/models/chat_completion_message_tool_call_function.py
 wallet/models/claim_ticket_request.py
 wallet/models/content_status.py
-wallet/models/count_claimed_comps200_response.py
 wallet/models/create_file200_response.py
 wallet/models/create_run_on_thread_request.py
 wallet/models/create_static_voucher_campaign.py
@@ -1646,6 +1655,7 @@ wallet/models/gaming.py
 wallet/models/gaming_age_limit.py
 wallet/models/help_desk_request.py
 wallet/models/image_grid.py
+wallet/models/import_tickets_from_file409_response.py
 wallet/models/import_tickets_request.py
 wallet/models/imported_list.py
 wallet/models/imported_list_recipient.py
@@ -1658,7 +1668,6 @@ wallet/models/ledger_entry_transaction_type.py
 wallet/models/link_book.py
 wallet/models/link_book_section.py
 wallet/models/login_status200_response.py
-wallet/models/login_status200_response_any_of.py
 wallet/models/lounge.py
 wallet/models/media_file.py
 wallet/models/member.py
@@ -1787,6 +1796,7 @@ wallet/models/room_rate.py
 wallet/models/room_rate_room_size_unit.py
 wallet/models/save_merchant_credit_payment_design_request.py
 wallet/models/save_ticket_settings_request.py
+wallet/models/seat_count.py
 wallet/models/service.py
 wallet/models/set_default_payment_method_request.py
 wallet/models/simple_sms_broadcast.py
@@ -1916,6 +1926,8 @@ wallet/models/wt_email_subscriber_create_params.py
 wallet/models/wt_email_subscriber_create_params_wallet_ui.py
 wallet/models/wt_email_subscriber_update_params.py
 wallet/models/wt_employee.py
+wallet/models/wt_employee_alert_service_create.py
+wallet/models/wt_employee_alert_status.py
 wallet/models/wt_employee_api_key.py
 wallet/models/wt_employee_api_key_create_params.py
 wallet/models/wt_employee_api_key_update_params.py
@@ -2146,6 +2158,7 @@ wallet/models/wt_system_approve_phone_number.py
 wallet/models/wt_system_role_create.py
 wallet/models/wt_ticket.py
 wallet/models/wt_ticket_create_params.py
+wallet/models/wt_ticket_import_started.py
 wallet/models/wt_ticket_reach_stats.py
 wallet/models/wt_ticket_update_params.py
 wallet/models/wt_tier_threshold_apply_result.py
@@ -2187,6 +2200,8 @@ wallet/models/wt_wallet_configuration_save_wallet_record_sms_opt_in_source_id.py
 wallet/models/wt_wallet_corner_style.py
 wallet/models/wt_wallet_header_style.py
 wallet/models/wt_wallet_item_redemption.py
+wallet/models/wt_wallet_menu_section_colors.py
+wallet/models/wt_wallet_menu_style.py
 wallet/models/wt_wallet_object_prefix_counts.py
 wallet/models/wt_wallet_ordering.py
 wallet/models/wt_wallet_page_view.py

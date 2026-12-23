@@ -16,6 +16,7 @@ Method | HTTP request | Description
 [**fetch_ticket_reach_stats_all**](PerformancesApi.md#fetch_ticket_reach_stats_all) | **GET** /v2/performances/reach/all | Ticket reach funnel across all of the merchant&#39;s performances Merchant-wide ticket lifecycle funnel (Issued -&gt; Claimed -&gt; Redeemed) with seats and comp/paid splits, for the Dashboard Customer tab and the View Analytics &gt; Customers &gt; Tickets page. Cohort is keyed on issue date: the optional startDate/endDate filter tickets by when they were issued (createdAt), and the later stages count how far those tickets got, regardless of when.
 [**fetch_ticket_reach_stats_for_performance**](PerformancesApi.md#fetch_ticket_reach_stats_for_performance) | **GET** /v2/performances/{id}/reach | Ticket reach funnel for a single performance Per-performance ticket lifecycle funnel (Issued -&gt; Claimed -&gt; Redeemed) with seats and comp/paid splits, for the /tickets \&quot;Show Analytics\&quot; slide-open. Optional startDate/endDate key the cohort on issue date (createdAt); omit them for the performance&#39;s all-time funnel.
 [**import_tickets**](PerformancesApi.md#import_tickets) | **POST** /v2/performances/{id}/tickets/import | Import Performance&#39;s Tickets
+[**import_tickets_from_file**](PerformancesApi.md#import_tickets_from_file) | **POST** /performances/{id}/tickets/import/file | Import an event&#39;s tickets from a file
 [**restore_performance**](PerformancesApi.md#restore_performance) | **PATCH** /v2/performances/{id} | Restore Performance
 [**save_ticket_settings**](PerformancesApi.md#save_ticket_settings) | **POST** /v2/performances/{id} | Update performance&#39;s Ticket Settings
 [**update_performance**](PerformancesApi.md#update_performance) | **PUT** /v2/performances/{id} | Update Performance
@@ -102,7 +103,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **count_claimed_comps**
-> CountClaimedComps200Response count_claimed_comps(id)
+> SeatCount count_claimed_comps(id)
 
 Count Performance's claimed Tickets
 
@@ -112,7 +113,7 @@ Count Performance's claimed Tickets
 
 ```python
 import wallet
-from wallet.models.count_claimed_comps200_response import CountClaimedComps200Response
+from wallet.models.seat_count import SeatCount
 from wallet.rest import ApiException
 from pprint import pprint
 
@@ -159,7 +160,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CountClaimedComps200Response**](CountClaimedComps200Response.md)
+[**SeatCount**](SeatCount.md)
 
 ### Authorization
 
@@ -182,7 +183,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **count_redeemed_comps**
-> CountClaimedComps200Response count_redeemed_comps(id)
+> SeatCount count_redeemed_comps(id)
 
 Count Performance's redeemed Tickets
 
@@ -192,7 +193,7 @@ Count Performance's redeemed Tickets
 
 ```python
 import wallet
-from wallet.models.count_claimed_comps200_response import CountClaimedComps200Response
+from wallet.models.seat_count import SeatCount
 from wallet.rest import ApiException
 from pprint import pprint
 
@@ -239,7 +240,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CountClaimedComps200Response**](CountClaimedComps200Response.md)
+[**SeatCount**](SeatCount.md)
 
 ### Authorization
 
@@ -1002,6 +1003,91 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Ok |  -  |
 **401** | Authentication Failed |  -  |
+**422** | Validation Failed |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **import_tickets_from_file**
+> WTTicketImportStarted import_tickets_from_file(id, wt_employee_import_records)
+
+Import an event's tickets from a file
+
+### Example
+
+* Api Key Authentication (api_token):
+
+```python
+import wallet
+from wallet.models.wt_employee_import_records import WTEmployeeImportRecords
+from wallet.models.wt_ticket_import_started import WTTicketImportStarted
+from wallet.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.wall.et
+# See configuration.py for a list of all supported configuration parameters.
+configuration = wallet.Configuration(
+    host = "https://api.wall.et"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: api_token
+configuration.api_key['api_token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['api_token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with wallet.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = wallet.PerformancesApi(api_client)
+    id = 'id_example' # str | 
+    wt_employee_import_records = wallet.WTEmployeeImportRecords() # WTEmployeeImportRecords | 
+
+    try:
+        # Import an event's tickets from a file
+        api_response = api_instance.import_tickets_from_file(id, wt_employee_import_records)
+        print("The response of PerformancesApi->import_tickets_from_file:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PerformancesApi->import_tickets_from_file: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **wt_employee_import_records** | [**WTEmployeeImportRecords**](WTEmployeeImportRecords.md)|  | 
+
+### Return type
+
+[**WTTicketImportStarted**](WTTicketImportStarted.md)
+
+### Authorization
+
+[api_token](../README.md#api_token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Ok |  -  |
+**401** | Authentication Failed |  -  |
+**404** | Not Found |  -  |
+**409** | Not available yet |  -  |
 **422** | Validation Failed |  -  |
 **500** | Internal Server Error |  -  |
 
