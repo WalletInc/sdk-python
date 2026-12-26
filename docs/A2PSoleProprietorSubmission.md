@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **first_name** | **object** |  | 
 **last_name** | **object** |  | 
 **email** | **object** |  | 
+**phone_number** | **object** |  | 
 **billing_consent** | [**A2PBillingConsent**](A2PBillingConsent.md) |  | [optional] 
 **business_name** | **object** |  | 
 **business_type** | [**BusinessTypeSoleProprietorship**](BusinessTypeSoleProprietorship.md) |  | 
@@ -17,7 +18,6 @@ Name | Type | Description | Notes
 **state** | **object** |  | 
 **postal_code** | **object** |  | 
 **country** | **object** |  | 
-**phone_number** | **object** |  | 
 **privacy_policy_url** | **object** |  | [optional] 
 **is_twilio_terms_read** | **object** |  | 
 **is_wallet_sms_terms_read** | **object** |  | 

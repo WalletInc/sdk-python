@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **first_name** | **str** |  | 
 **last_name** | **str** |  | 
 **email** | **str** |  | 
+**phone_number** | **str** |  | 
 **business_classification** | [**BusinessClassification**](BusinessClassification.md) |  | 
 **business_industry** | [**BusinessIndustry**](BusinessIndustry.md) |  | 
 **tax_id_type** | [**BusinessRegistrationIdentifier**](BusinessRegistrationIdentifier.md) |  | 
@@ -28,7 +29,6 @@ Name | Type | Description | Notes
 **state** | **str** |  | 
 **postal_code** | **str** |  | 
 **country** | **str** |  | 
-**phone_number** | **str** |  | 
 **privacy_policy_url** | **str** |  | [optional] 
 **is_twilio_terms_read** | **bool** |  | 
 **is_wallet_sms_terms_read** | **bool** |  | 

@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **employee_id** | **object** |  | 
 **first_name** | **object** |  | 
 **last_name** | **object** |  | 
-**job_title** | **object** |  | 
 **phone_number** | **object** |  | 
+**job_title** | **object** |  | 
 **is_public_representative** | **object** |  | 
 **wallet_sequence_number** | **object** |  | 
 **department** | **object** |  | 

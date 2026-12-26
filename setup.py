@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-24T19:37:13.239Z
+    Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-26T07:05:53.502Z
 
     The version of the OpenAPI document: 2.77.1
     Contact: development@wallet.inc
@@ -34,7 +34,7 @@ REQUIRES = [
 setup(
     name=NAME,
     version=VERSION,
-    description="Official Python SDK for the Wallet Inc CRM & Digital Payments platform.",
+    description="Official Python SDK for the Wallet API. Give your customers a branded mobile wallet, and manage memberships, vouchers, promo codes, store credit, payment designs and more.",
     author="Wallet Inc Development Team",
     author_email="development@wallet.inc",
     url="",

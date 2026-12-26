@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-24T19:37:13.239Z
+    Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-26T07:05:53.502Z
 
     The version of the OpenAPI document: 2.77.1
     Contact: development@wallet.inc
@@ -35,8 +35,8 @@ class PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmail(BaseModel):
     employee_id: Annotated[str, Field(min_length=0, strict=True)] = Field(alias="employeeID")
     first_name: Annotated[str, Field(min_length=1, strict=True)] = Field(alias="firstName")
     last_name: Annotated[str, Field(min_length=1, strict=True)] = Field(alias="lastName")
-    job_title: Annotated[str, Field(min_length=0, strict=True)] = Field(alias="jobTitle")
     phone_number: StrictStr = Field(alias="phoneNumber")
+    job_title: Annotated[str, Field(min_length=0, strict=True)] = Field(alias="jobTitle")
     is_public_representative: StrictBool = Field(alias="isPublicRepresentative")
     wallet_sequence_number: StrictInt = Field(alias="walletSequenceNumber")
     department: Annotated[str, Field(min_length=0, strict=True)]
@@ -48,7 +48,7 @@ class PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmail(BaseModel):
     schedule_end_hour: Optional[PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmailScheduleStartHour] = Field(default=None, alias="scheduleEndHour")
     schedule_end_minute: Optional[PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmailScheduleStartMinute] = Field(default=None, alias="scheduleEndMinute")
     schedule_end_meridiem: Optional[PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmailScheduleStartMeridiem] = Field(default=None, alias="scheduleEndMeridiem")
-    __properties: ClassVar[List[str]] = ["employeeID", "firstName", "lastName", "jobTitle", "phoneNumber", "isPublicRepresentative", "walletSequenceNumber", "department", "scheduleStartDay", "scheduleStartHour", "scheduleStartMinute", "scheduleStartMeridiem", "scheduleEndDay", "scheduleEndHour", "scheduleEndMinute", "scheduleEndMeridiem"]
+    __properties: ClassVar[List[str]] = ["employeeID", "firstName", "lastName", "phoneNumber", "jobTitle", "isPublicRepresentative", "walletSequenceNumber", "department", "scheduleStartDay", "scheduleStartHour", "scheduleStartMinute", "scheduleStartMeridiem", "scheduleEndDay", "scheduleEndHour", "scheduleEndMinute", "scheduleEndMeridiem"]
 
     model_config = {
         "populate_by_name": True,
@@ -128,8 +128,8 @@ class PickWTEmployeeCreateExcludeKeyofWTEmployeeCreateEmail(BaseModel):
             "employeeID": obj.get("employeeID"),
             "firstName": obj.get("firstName"),
             "lastName": obj.get("lastName"),
-            "jobTitle": obj.get("jobTitle"),
             "phoneNumber": obj.get("phoneNumber"),
+            "jobTitle": obj.get("jobTitle"),
             "isPublicRepresentative": obj.get("isPublicRepresentative"),
             "walletSequenceNumber": obj.get("walletSequenceNumber"),
             "department": obj.get("department"),

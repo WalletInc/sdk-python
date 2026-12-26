@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **employee_id** | **str** |  | 
 **first_name** | **str** |  | 
 **last_name** | **str** |  | 
-**job_title** | **str** |  | 
 **phone_number** | **str** |  | 
+**job_title** | **str** |  | 
 **is_public_representative** | **bool** |  | 
 **wallet_sequence_number** | **int** |  | 
 **department** | **str** |  | 

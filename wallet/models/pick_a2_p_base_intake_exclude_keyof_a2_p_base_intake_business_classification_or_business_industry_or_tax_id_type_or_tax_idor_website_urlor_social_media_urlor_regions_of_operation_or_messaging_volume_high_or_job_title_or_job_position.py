@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-24T19:37:13.239Z
+    Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-26T07:05:53.502Z
 
     The version of the OpenAPI document: 2.77.1
     Contact: development@wallet.inc
@@ -33,6 +33,7 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
     first_name: Annotated[str, Field(min_length=1, strict=True)] = Field(alias="firstName")
     last_name: Annotated[str, Field(min_length=1, strict=True)] = Field(alias="lastName")
     email: Annotated[str, Field(min_length=6, strict=True)]
+    phone_number: Annotated[str, Field(min_length=7, strict=True)] = Field(alias="phoneNumber")
     billing_consent: Optional[A2PBillingConsent] = Field(default=None, alias="billingConsent")
     business_name: Annotated[str, Field(min_length=1, strict=True)] = Field(alias="businessName")
     business_type: BusinessType = Field(alias="businessType")
@@ -42,7 +43,6 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
     state: Annotated[str, Field(min_length=1, strict=True)]
     postal_code: Annotated[str, Field(min_length=4, strict=True)] = Field(alias="postalCode")
     country: Annotated[str, Field(min_length=2, strict=True)]
-    phone_number: Annotated[str, Field(min_length=7, strict=True)] = Field(alias="phoneNumber")
     privacy_policy_url: Optional[StrictStr] = Field(default=None, alias="privacyPolicyUrl")
     is_twilio_terms_read: StrictBool = Field(alias="isTwilioTermsRead")
     is_wallet_sms_terms_read: StrictBool = Field(alias="isWalletSmsTermsRead")
@@ -53,7 +53,7 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
     will_follow_content_rules: StrictBool = Field(alias="willFollowContentRules")
     will_comply_law_and_hours: StrictBool = Field(alias="willComplyLawAndHours")
     info_is_accurate: StrictBool = Field(alias="infoIsAccurate")
-    __properties: ClassVar[List[str]] = ["firstName", "lastName", "email", "billingConsent", "businessName", "businessType", "address1", "address2", "city", "state", "postalCode", "country", "phoneNumber", "privacyPolicyUrl", "isTwilioTermsRead", "isWalletSmsTermsRead", "isPricingUnderstood", "isPrivacyAndTosPresent", "willObtainConsent", "willHonorOptOut", "willFollowContentRules", "willComplyLawAndHours", "infoIsAccurate"]
+    __properties: ClassVar[List[str]] = ["firstName", "lastName", "email", "phoneNumber", "billingConsent", "businessName", "businessType", "address1", "address2", "city", "state", "postalCode", "country", "privacyPolicyUrl", "isTwilioTermsRead", "isWalletSmsTermsRead", "isPricingUnderstood", "isPrivacyAndTosPresent", "willObtainConsent", "willHonorOptOut", "willFollowContentRules", "willComplyLawAndHours", "infoIsAccurate"]
 
     model_config = {
         "populate_by_name": True,
@@ -112,6 +112,7 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
             "firstName": obj.get("firstName"),
             "lastName": obj.get("lastName"),
             "email": obj.get("email"),
+            "phoneNumber": obj.get("phoneNumber"),
             "billingConsent": A2PBillingConsent.from_dict(obj["billingConsent"]) if obj.get("billingConsent") is not None else None,
             "businessName": obj.get("businessName"),
             "businessType": obj.get("businessType"),
@@ -121,7 +122,6 @@ class PickA2PBaseIntakeExcludeKeyofA2PBaseIntakeBusinessClassificationOrBusiness
             "state": obj.get("state"),
             "postalCode": obj.get("postalCode"),
             "country": obj.get("country"),
-            "phoneNumber": obj.get("phoneNumber"),
             "privacyPolicyUrl": obj.get("privacyPolicyUrl"),
             "isTwilioTermsRead": obj.get("isTwilioTermsRead"),
             "isWalletSmsTermsRead": obj.get("isWalletSmsTermsRead"),

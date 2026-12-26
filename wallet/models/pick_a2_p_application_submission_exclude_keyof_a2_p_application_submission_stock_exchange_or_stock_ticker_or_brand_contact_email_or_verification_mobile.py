@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-24T19:37:13.239Z
+    Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-26T07:05:53.502Z
 
     The version of the OpenAPI document: 2.77.1
     Contact: development@wallet.inc
@@ -38,6 +38,7 @@ class PickA2PApplicationSubmissionExcludeKeyofA2PApplicationSubmissionStockExcha
     first_name: Annotated[str, Field(min_length=1, strict=True)] = Field(alias="firstName")
     last_name: Annotated[str, Field(min_length=1, strict=True)] = Field(alias="lastName")
     email: Annotated[str, Field(min_length=6, strict=True)]
+    phone_number: Annotated[str, Field(min_length=7, strict=True)] = Field(alias="phoneNumber")
     business_classification: BusinessClassification = Field(alias="businessClassification")
     business_industry: BusinessIndustry = Field(alias="businessIndustry")
     tax_id_type: BusinessRegistrationIdentifier = Field(alias="taxIDType")
@@ -57,7 +58,6 @@ class PickA2PApplicationSubmissionExcludeKeyofA2PApplicationSubmissionStockExcha
     state: Annotated[str, Field(min_length=1, strict=True)]
     postal_code: Annotated[str, Field(min_length=4, strict=True)] = Field(alias="postalCode")
     country: Annotated[str, Field(min_length=2, strict=True)]
-    phone_number: Annotated[str, Field(min_length=7, strict=True)] = Field(alias="phoneNumber")
     privacy_policy_url: Optional[StrictStr] = Field(default=None, alias="privacyPolicyUrl")
     is_twilio_terms_read: StrictBool = Field(alias="isTwilioTermsRead")
     is_wallet_sms_terms_read: StrictBool = Field(alias="isWalletSmsTermsRead")
@@ -68,7 +68,7 @@ class PickA2PApplicationSubmissionExcludeKeyofA2PApplicationSubmissionStockExcha
     will_follow_content_rules: StrictBool = Field(alias="willFollowContentRules")
     will_comply_law_and_hours: StrictBool = Field(alias="willComplyLawAndHours")
     info_is_accurate: StrictBool = Field(alias="infoIsAccurate")
-    __properties: ClassVar[List[str]] = ["firstName", "lastName", "email", "businessClassification", "businessIndustry", "taxIDType", "taxID", "websiteURL", "socialMediaURL", "regionsOfOperation", "messagingVolumeHigh", "jobTitle", "jobPosition", "billingConsent", "businessName", "businessType", "address1", "address2", "city", "state", "postalCode", "country", "phoneNumber", "privacyPolicyUrl", "isTwilioTermsRead", "isWalletSmsTermsRead", "isPricingUnderstood", "isPrivacyAndTosPresent", "willObtainConsent", "willHonorOptOut", "willFollowContentRules", "willComplyLawAndHours", "infoIsAccurate"]
+    __properties: ClassVar[List[str]] = ["firstName", "lastName", "email", "phoneNumber", "businessClassification", "businessIndustry", "taxIDType", "taxID", "websiteURL", "socialMediaURL", "regionsOfOperation", "messagingVolumeHigh", "jobTitle", "jobPosition", "billingConsent", "businessName", "businessType", "address1", "address2", "city", "state", "postalCode", "country", "privacyPolicyUrl", "isTwilioTermsRead", "isWalletSmsTermsRead", "isPricingUnderstood", "isPrivacyAndTosPresent", "willObtainConsent", "willHonorOptOut", "willFollowContentRules", "willComplyLawAndHours", "infoIsAccurate"]
 
     model_config = {
         "populate_by_name": True,
@@ -127,6 +127,7 @@ class PickA2PApplicationSubmissionExcludeKeyofA2PApplicationSubmissionStockExcha
             "firstName": obj.get("firstName"),
             "lastName": obj.get("lastName"),
             "email": obj.get("email"),
+            "phoneNumber": obj.get("phoneNumber"),
             "businessClassification": obj.get("businessClassification"),
             "businessIndustry": obj.get("businessIndustry"),
             "taxIDType": obj.get("taxIDType"),
@@ -146,7 +147,6 @@ class PickA2PApplicationSubmissionExcludeKeyofA2PApplicationSubmissionStockExcha
             "state": obj.get("state"),
             "postalCode": obj.get("postalCode"),
             "country": obj.get("country"),
-            "phoneNumber": obj.get("phoneNumber"),
             "privacyPolicyUrl": obj.get("privacyPolicyUrl"),
             "isTwilioTermsRead": obj.get("isTwilioTermsRead"),
             "isWalletSmsTermsRead": obj.get("isWalletSmsTermsRead"),

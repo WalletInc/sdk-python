@@ -3,7 +3,7 @@
 """
     wallet-api
 
-    Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-24T19:37:13.239Z
+    Wallet Inc. API reference.  **Spec version 2.77.1**, built 2026-12-26T07:05:53.502Z
 
     The version of the OpenAPI document: 2.77.1
     Contact: development@wallet.inc
@@ -36,6 +36,7 @@ class A2PStandardSubmission(BaseModel):
     first_name: Optional[Any] = Field(alias="firstName")
     last_name: Optional[Any] = Field(alias="lastName")
     email: Optional[Any]
+    phone_number: Optional[Any] = Field(alias="phoneNumber")
     business_classification: BusinessClassificationPrivate = Field(alias="businessClassification")
     business_industry: BusinessIndustry = Field(alias="businessIndustry")
     tax_id_type: BusinessRegistrationIdentifier = Field(alias="taxIDType")
@@ -55,7 +56,6 @@ class A2PStandardSubmission(BaseModel):
     state: Optional[Any]
     postal_code: Optional[Any] = Field(alias="postalCode")
     country: Optional[Any]
-    phone_number: Optional[Any] = Field(alias="phoneNumber")
     privacy_policy_url: Optional[Any] = Field(default=None, alias="privacyPolicyUrl")
     is_twilio_terms_read: Optional[Any] = Field(alias="isTwilioTermsRead")
     is_wallet_sms_terms_read: Optional[Any] = Field(alias="isWalletSmsTermsRead")
@@ -66,7 +66,7 @@ class A2PStandardSubmission(BaseModel):
     will_follow_content_rules: Optional[Any] = Field(alias="willFollowContentRules")
     will_comply_law_and_hours: Optional[Any] = Field(alias="willComplyLawAndHours")
     info_is_accurate: Optional[Any] = Field(alias="infoIsAccurate")
-    __properties: ClassVar[List[str]] = ["firstName", "lastName", "email", "businessClassification", "businessIndustry", "taxIDType", "taxID", "websiteURL", "socialMediaURL", "regionsOfOperation", "messagingVolumeHigh", "jobTitle", "jobPosition", "billingConsent", "businessName", "businessType", "address1", "address2", "city", "state", "postalCode", "country", "phoneNumber", "privacyPolicyUrl", "isTwilioTermsRead", "isWalletSmsTermsRead", "isPricingUnderstood", "isPrivacyAndTosPresent", "willObtainConsent", "willHonorOptOut", "willFollowContentRules", "willComplyLawAndHours", "infoIsAccurate"]
+    __properties: ClassVar[List[str]] = ["firstName", "lastName", "email", "phoneNumber", "businessClassification", "businessIndustry", "taxIDType", "taxID", "websiteURL", "socialMediaURL", "regionsOfOperation", "messagingVolumeHigh", "jobTitle", "jobPosition", "billingConsent", "businessName", "businessType", "address1", "address2", "city", "state", "postalCode", "country", "privacyPolicyUrl", "isTwilioTermsRead", "isWalletSmsTermsRead", "isPricingUnderstood", "isPrivacyAndTosPresent", "willObtainConsent", "willHonorOptOut", "willFollowContentRules", "willComplyLawAndHours", "infoIsAccurate"]
 
     model_config = {
         "populate_by_name": True,
@@ -124,6 +124,11 @@ class A2PStandardSubmission(BaseModel):
         # and model_fields_set contains the field
         if self.email is None and "email" in self.model_fields_set:
             _dict['email'] = None
+
+        # set to None if phone_number (nullable) is None
+        # and model_fields_set contains the field
+        if self.phone_number is None and "phone_number" in self.model_fields_set:
+            _dict['phoneNumber'] = None
 
         # set to None if tax_id (nullable) is None
         # and model_fields_set contains the field
@@ -190,11 +195,6 @@ class A2PStandardSubmission(BaseModel):
         if self.country is None and "country" in self.model_fields_set:
             _dict['country'] = None
 
-        # set to None if phone_number (nullable) is None
-        # and model_fields_set contains the field
-        if self.phone_number is None and "phone_number" in self.model_fields_set:
-            _dict['phoneNumber'] = None
-
         # set to None if privacy_policy_url (nullable) is None
         # and model_fields_set contains the field
         if self.privacy_policy_url is None and "privacy_policy_url" in self.model_fields_set:
@@ -260,6 +260,7 @@ class A2PStandardSubmission(BaseModel):
             "firstName": obj.get("firstName"),
             "lastName": obj.get("lastName"),
             "email": obj.get("email"),
+            "phoneNumber": obj.get("phoneNumber"),
             "businessClassification": obj.get("businessClassification"),
             "businessIndustry": obj.get("businessIndustry"),
             "taxIDType": obj.get("taxIDType"),
@@ -279,7 +280,6 @@ class A2PStandardSubmission(BaseModel):
             "state": obj.get("state"),
             "postalCode": obj.get("postalCode"),
             "country": obj.get("country"),
-            "phoneNumber": obj.get("phoneNumber"),
             "privacyPolicyUrl": obj.get("privacyPolicyUrl"),
             "isTwilioTermsRead": obj.get("isTwilioTermsRead"),
             "isWalletSmsTermsRead": obj.get("isWalletSmsTermsRead"),
