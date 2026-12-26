@@ -783,6 +783,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Ok |  -  |
+**401** | Sign-in not recognized |  -  |
 **422** | Validation Failed |  -  |
 **500** | Internal Server Error |  -  |
 
@@ -1276,6 +1277,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Ok |  -  |
+**401** | Sign-in not recognized |  -  |
 **422** | Validation Failed |  -  |
 **500** | Internal Server Error |  -  |
 
@@ -1344,6 +1346,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Ok |  -  |
+**401** | Sign-in not recognized |  -  |
 **422** | Validation Failed |  -  |
 **500** | Internal Server Error |  -  |
 
