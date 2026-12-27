@@ -25,7 +25,7 @@ Method | HTTP request | Description
 
 
 # **count_opt_in_list_subscribers**
-> WTCountResult count_opt_in_list_subscribers(list_id, is_subscribed=is_subscribed, is_pending_age21_verification=is_pending_age21_verification, is_archive_included=is_archive_included, start_date=start_date, end_date=end_date)
+> WTCountResult count_opt_in_list_subscribers(list_id, is_subscribed=is_subscribed, is_pending_age21_verification=is_pending_age21_verification, is_archive_included=is_archive_included, start_date=start_date, end_date=end_date, is_pending_reconfirmation=is_pending_reconfirmation)
 
 Count opt in list subscribers
 
@@ -66,10 +66,11 @@ with wallet.ApiClient(configuration) as api_client:
     is_archive_included = True # bool |  (optional)
     start_date = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
     end_date = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
+    is_pending_reconfirmation = True # bool |  (optional)
 
     try:
         # Count opt in list subscribers
-        api_response = api_instance.count_opt_in_list_subscribers(list_id, is_subscribed=is_subscribed, is_pending_age21_verification=is_pending_age21_verification, is_archive_included=is_archive_included, start_date=start_date, end_date=end_date)
+        api_response = api_instance.count_opt_in_list_subscribers(list_id, is_subscribed=is_subscribed, is_pending_age21_verification=is_pending_age21_verification, is_archive_included=is_archive_included, start_date=start_date, end_date=end_date, is_pending_reconfirmation=is_pending_reconfirmation)
         print("The response of OptInListsApi->count_opt_in_list_subscribers:\n")
         pprint(api_response)
     except Exception as e:
@@ -89,6 +90,7 @@ Name | Type | Description  | Notes
  **is_archive_included** | **bool**|  | [optional] 
  **start_date** | **datetime**|  | [optional] 
  **end_date** | **datetime**|  | [optional] 
+ **is_pending_reconfirmation** | **bool**|  | [optional] 
 
 ### Return type
 
@@ -761,7 +763,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fetch_opt_in_list_subscribers**
-> List[OptInListSubscriber] fetch_opt_in_list_subscribers(list_id, is_subscribed=is_subscribed, is_pending_age21_verification=is_pending_age21_verification, is_archive_included=is_archive_included)
+> List[OptInListSubscriber] fetch_opt_in_list_subscribers(list_id, is_subscribed=is_subscribed, is_pending_age21_verification=is_pending_age21_verification, is_archive_included=is_archive_included, is_pending_reconfirmation=is_pending_reconfirmation)
 
 Get opt in list subscribers
 
@@ -800,10 +802,11 @@ with wallet.ApiClient(configuration) as api_client:
     is_subscribed = True # bool |  (optional)
     is_pending_age21_verification = True # bool |  (optional)
     is_archive_included = True # bool |  (optional)
+    is_pending_reconfirmation = True # bool |  (optional)
 
     try:
         # Get opt in list subscribers
-        api_response = api_instance.fetch_opt_in_list_subscribers(list_id, is_subscribed=is_subscribed, is_pending_age21_verification=is_pending_age21_verification, is_archive_included=is_archive_included)
+        api_response = api_instance.fetch_opt_in_list_subscribers(list_id, is_subscribed=is_subscribed, is_pending_age21_verification=is_pending_age21_verification, is_archive_included=is_archive_included, is_pending_reconfirmation=is_pending_reconfirmation)
         print("The response of OptInListsApi->fetch_opt_in_list_subscribers:\n")
         pprint(api_response)
     except Exception as e:
@@ -821,6 +824,7 @@ Name | Type | Description  | Notes
  **is_subscribed** | **bool**|  | [optional] 
  **is_pending_age21_verification** | **bool**|  | [optional] 
  **is_archive_included** | **bool**|  | [optional] 
+ **is_pending_reconfirmation** | **bool**|  | [optional] 
 
 ### Return type
 
@@ -847,7 +851,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **fetch_opt_in_list_subscribers_by_page**
-> FetchOptInListSubscribersByPage200Response fetch_opt_in_list_subscribers_by_page(list_id, page_size=page_size, page_num=page_num, is_subscribed=is_subscribed, is_pending_age21_verification=is_pending_age21_verification, is_archive_included=is_archive_included)
+> FetchOptInListSubscribersByPage200Response fetch_opt_in_list_subscribers_by_page(list_id, page_size=page_size, page_num=page_num, is_subscribed=is_subscribed, is_pending_age21_verification=is_pending_age21_verification, is_archive_included=is_archive_included, is_pending_reconfirmation=is_pending_reconfirmation)
 
 Get opt in list subscribers by page
 
@@ -888,10 +892,11 @@ with wallet.ApiClient(configuration) as api_client:
     is_subscribed = True # bool |  (optional)
     is_pending_age21_verification = True # bool |  (optional)
     is_archive_included = True # bool |  (optional)
+    is_pending_reconfirmation = True # bool |  (optional)
 
     try:
         # Get opt in list subscribers by page
-        api_response = api_instance.fetch_opt_in_list_subscribers_by_page(list_id, page_size=page_size, page_num=page_num, is_subscribed=is_subscribed, is_pending_age21_verification=is_pending_age21_verification, is_archive_included=is_archive_included)
+        api_response = api_instance.fetch_opt_in_list_subscribers_by_page(list_id, page_size=page_size, page_num=page_num, is_subscribed=is_subscribed, is_pending_age21_verification=is_pending_age21_verification, is_archive_included=is_archive_included, is_pending_reconfirmation=is_pending_reconfirmation)
         print("The response of OptInListsApi->fetch_opt_in_list_subscribers_by_page:\n")
         pprint(api_response)
     except Exception as e:
@@ -911,6 +916,7 @@ Name | Type | Description  | Notes
  **is_subscribed** | **bool**|  | [optional] 
  **is_pending_age21_verification** | **bool**|  | [optional] 
  **is_archive_included** | **bool**|  | [optional] 
+ **is_pending_reconfirmation** | **bool**|  | [optional] 
 
 ### Return type
 

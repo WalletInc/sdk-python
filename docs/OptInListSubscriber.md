@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **updated_at** | **object** |  | 
 **is_active** | **object** |  | 
 **opted_status** | **object** |  | [optional] 
+**is_pending_reconfirmation** | **object** |  | [optional] 
 **source** | [**SSOptInSource**](SSOptInSource.md) |  | [optional] 
 
 ## Example

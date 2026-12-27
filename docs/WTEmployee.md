@@ -33,7 +33,7 @@ Name | Type | Description | Notes
 **failed_login_attempts** | **object** |  | [optional] 
 **last_login_date** | **object** |  | [optional] 
 **cfuvid** | **object** |  | [optional] 
-**schedule** | **object** | Construct a type with a set of properties K of type T | [optional] 
+**schedule** | **Dict[str, object]** |  | [optional] 
 **is_email_notification_disabled** | **object** |  | [optional] 
 **chrome_theme** | [**EmployeeChromeTheme**](EmployeeChromeTheme.md) |  | [optional] 
 **is_page_tips_disabled** | **object** |  | [optional] 

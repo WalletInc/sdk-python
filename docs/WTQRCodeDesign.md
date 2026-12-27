@@ -6,8 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **object** |  | 
-**serialized_json_configuration** | **object** | Construct a type with a set of properties K of type T | 
-**serialized_json_border** | **object** | Construct a type with a set of properties K of type T | [optional] 
+**serialized_json_configuration** | **Dict[str, object]** |  | 
+**serialized_json_border** | **Dict[str, object]** |  | [optional] 
 **id** | [**AmenityId**](AmenityId.md) |  | 
 **created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 
