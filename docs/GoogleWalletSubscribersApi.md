@@ -4,14 +4,16 @@ All URIs are relative to *https://api.wall.et*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**fetch_google_wallet_subscriber_activity**](GoogleWalletSubscribersApi.md#fetch_google_wallet_subscriber_activity) | **GET** /google/wallet/pass/subscriber/activity/{subscriptionID} | Get subscriber activity Scoped to the caller&#39;s merchant: the subscription must belong to them (tightening the Apple sibling, which does not re-check ownership on this route).
+[**fetch_google_wallet_subscriber_activity**](GoogleWalletSubscribersApi.md#fetch_google_wallet_subscriber_activity) | **GET** /google/wallet/pass/subscriber/activity/{subscriptionID} | Get subscriber activity
 [**fetch_google_wallet_subscribers**](GoogleWalletSubscribersApi.md#fetch_google_wallet_subscribers) | **GET** /google/wallet/pass/subscribers/all | Get all subscribers
 
 
 # **fetch_google_wallet_subscriber_activity**
 > List[object] fetch_google_wallet_subscriber_activity(subscription_id)
 
-Get subscriber activity Scoped to the caller's merchant: the subscription must belong to them (tightening the Apple sibling, which does not re-check ownership on this route).
+Get subscriber activity
+
+Scoped to the caller's merchant: the subscription must belong to them (tightening the Apple sibling, which does not re-check ownership on this route).
 
 ### Example
 
@@ -46,7 +48,7 @@ with wallet.ApiClient(configuration) as api_client:
     subscription_id = 'subscription_id_example' # str | 
 
     try:
-        # Get subscriber activity Scoped to the caller's merchant: the subscription must belong to them (tightening the Apple sibling, which does not re-check ownership on this route).
+        # Get subscriber activity
         api_response = api_instance.fetch_google_wallet_subscriber_activity(subscription_id)
         print("The response of GoogleWalletSubscribersApi->fetch_google_wallet_subscriber_activity:\n")
         pprint(api_response)

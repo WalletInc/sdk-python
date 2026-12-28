@@ -13,8 +13,8 @@ Method | HTTP request | Description
 [**fetch_all_performances**](PerformancesApi.md#fetch_all_performances) | **GET** /v2/performances/all | Get all Performances
 [**fetch_performance**](PerformancesApi.md#fetch_performance) | **GET** /v2/performances/{id} | Get Performance
 [**fetch_performance_tickets_page**](PerformancesApi.md#fetch_performance_tickets_page) | **GET** /v2/performances/tickets/page/{performanceID} | Get Performance&#39;s Tickets
-[**fetch_ticket_reach_stats_all**](PerformancesApi.md#fetch_ticket_reach_stats_all) | **GET** /v2/performances/reach/all | Ticket reach funnel across all of the merchant&#39;s performances Merchant-wide ticket lifecycle funnel (Issued -&gt; Claimed -&gt; Redeemed) with seats and comp/paid splits, for the Dashboard Customer tab and the View Analytics &gt; Customers &gt; Tickets page. Cohort is keyed on issue date: the optional startDate/endDate filter tickets by when they were issued (createdAt), and the later stages count how far those tickets got, regardless of when.
-[**fetch_ticket_reach_stats_for_performance**](PerformancesApi.md#fetch_ticket_reach_stats_for_performance) | **GET** /v2/performances/{id}/reach | Ticket reach funnel for a single performance Per-performance ticket lifecycle funnel (Issued -&gt; Claimed -&gt; Redeemed) with seats and comp/paid splits, for the /tickets \&quot;Show Analytics\&quot; slide-open. Optional startDate/endDate key the cohort on issue date (createdAt); omit them for the performance&#39;s all-time funnel.
+[**fetch_ticket_reach_stats_all**](PerformancesApi.md#fetch_ticket_reach_stats_all) | **GET** /v2/performances/reach/all | Ticket reach funnel across all of the merchant&#39;s performances
+[**fetch_ticket_reach_stats_for_performance**](PerformancesApi.md#fetch_ticket_reach_stats_for_performance) | **GET** /v2/performances/{id}/reach | Ticket reach funnel for a single performance
 [**import_tickets**](PerformancesApi.md#import_tickets) | **POST** /v2/performances/{id}/tickets/import | Import Performance&#39;s Tickets
 [**import_tickets_from_file**](PerformancesApi.md#import_tickets_from_file) | **POST** /performances/{id}/tickets/import/file | Import an event&#39;s tickets from a file
 [**restore_performance**](PerformancesApi.md#restore_performance) | **PATCH** /v2/performances/{id} | Restore Performance
@@ -763,7 +763,9 @@ Name | Type | Description  | Notes
 # **fetch_ticket_reach_stats_all**
 > WTTicketReachStats fetch_ticket_reach_stats_all(start_date=start_date, end_date=end_date)
 
-Ticket reach funnel across all of the merchant's performances Merchant-wide ticket lifecycle funnel (Issued -> Claimed -> Redeemed) with seats and comp/paid splits, for the Dashboard Customer tab and the View Analytics > Customers > Tickets page. Cohort is keyed on issue date: the optional startDate/endDate filter tickets by when they were issued (createdAt), and the later stages count how far those tickets got, regardless of when.
+Ticket reach funnel across all of the merchant's performances
+
+Merchant-wide ticket lifecycle funnel (Issued -> Claimed -> Redeemed) with seats and comp/paid splits, for the Dashboard Customer tab and the View Analytics > Customers > Tickets page. Cohort is keyed on issue date: the optional startDate/endDate filter tickets by when they were issued (createdAt), and the later stages count how far those tickets got, regardless of when.
 
 ### Example
 
@@ -800,7 +802,7 @@ with wallet.ApiClient(configuration) as api_client:
     end_date = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
 
     try:
-        # Ticket reach funnel across all of the merchant's performances Merchant-wide ticket lifecycle funnel (Issued -> Claimed -> Redeemed) with seats and comp/paid splits, for the Dashboard Customer tab and the View Analytics > Customers > Tickets page. Cohort is keyed on issue date: the optional startDate/endDate filter tickets by when they were issued (createdAt), and the later stages count how far those tickets got, regardless of when.
+        # Ticket reach funnel across all of the merchant's performances
         api_response = api_instance.fetch_ticket_reach_stats_all(start_date=start_date, end_date=end_date)
         print("The response of PerformancesApi->fetch_ticket_reach_stats_all:\n")
         pprint(api_response)
@@ -845,7 +847,9 @@ Name | Type | Description  | Notes
 # **fetch_ticket_reach_stats_for_performance**
 > WTTicketReachStats fetch_ticket_reach_stats_for_performance(id, start_date=start_date, end_date=end_date)
 
-Ticket reach funnel for a single performance Per-performance ticket lifecycle funnel (Issued -> Claimed -> Redeemed) with seats and comp/paid splits, for the /tickets \"Show Analytics\" slide-open. Optional startDate/endDate key the cohort on issue date (createdAt); omit them for the performance's all-time funnel.
+Ticket reach funnel for a single performance
+
+Per-performance ticket lifecycle funnel (Issued -> Claimed -> Redeemed) with seats and comp/paid splits, for the /tickets \"Show Analytics\" slide-open. Optional startDate/endDate key the cohort on issue date (createdAt); omit them for the performance's all-time funnel.
 
 ### Example
 
@@ -883,7 +887,7 @@ with wallet.ApiClient(configuration) as api_client:
     end_date = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
 
     try:
-        # Ticket reach funnel for a single performance Per-performance ticket lifecycle funnel (Issued -> Claimed -> Redeemed) with seats and comp/paid splits, for the /tickets \"Show Analytics\" slide-open. Optional startDate/endDate key the cohort on issue date (createdAt); omit them for the performance's all-time funnel.
+        # Ticket reach funnel for a single performance
         api_response = api_instance.fetch_ticket_reach_stats_for_performance(id, start_date=start_date, end_date=end_date)
         print("The response of PerformancesApi->fetch_ticket_reach_stats_for_performance:\n")
         pprint(api_response)

@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**fetch_active_vouchers**](CustomerApi.md#fetch_active_vouchers) | **GET** /v2/customer/vouchers/active | Get active static vouchers
 [**fetch_all_vouchers**](CustomerApi.md#fetch_all_vouchers) | **GET** /v2/customer/vouchers/all | Get all static vouchers
-[**fetch_customer_by_chat_identity**](CustomerApi.md#fetch_customer_by_chat_identity) | **GET** /customer/chatIdentity/{chatUserID} | Resolve a chat identity to its customer Resolves an opaque chatUserID (a CustomerChatIdentity id) to the same customer payload that POST /v2/customer/search/phoneNumber returns, scoped to the operator&#39;s own merchant. The guest phone number is resolved server-side and never travels to the chat processor.
+[**fetch_customer_by_chat_identity**](CustomerApi.md#fetch_customer_by_chat_identity) | **GET** /customer/chatIdentity/{chatUserID} | Resolve a chat identity to its customer
 [**fetch_expired_vouchers**](CustomerApi.md#fetch_expired_vouchers) | **GET** /v2/customer/vouchers/expired | Get expired static vouchers
 [**fetch_redeemed_vouchers**](CustomerApi.md#fetch_redeemed_vouchers) | **GET** /v2/customer/vouchers/redeemed | Get redeemed static vouchers
 [**fetch_refunded_vouchers**](CustomerApi.md#fetch_refunded_vouchers) | **GET** /v2/customer/vouchers/refunded | Get refunded static vouchers
@@ -183,7 +183,9 @@ Name | Type | Description  | Notes
 # **fetch_customer_by_chat_identity**
 > object fetch_customer_by_chat_identity(chat_user_id, identity_only=identity_only)
 
-Resolve a chat identity to its customer Resolves an opaque chatUserID (a CustomerChatIdentity id) to the same customer payload that POST /v2/customer/search/phoneNumber returns, scoped to the operator's own merchant. The guest phone number is resolved server-side and never travels to the chat processor.
+Resolve a chat identity to its customer
+
+Resolves an opaque chatUserID (a CustomerChatIdentity id) to the same customer payload that POST /v2/customer/search/phoneNumber returns, scoped to the operator's own merchant. The guest phone number is resolved server-side and never travels to the chat processor.
 
 ### Example
 
@@ -219,7 +221,7 @@ with wallet.ApiClient(configuration) as api_client:
     identity_only = True # bool |  (optional)
 
     try:
-        # Resolve a chat identity to its customer Resolves an opaque chatUserID (a CustomerChatIdentity id) to the same customer payload that POST /v2/customer/search/phoneNumber returns, scoped to the operator's own merchant. The guest phone number is resolved server-side and never travels to the chat processor.
+        # Resolve a chat identity to its customer
         api_response = api_instance.fetch_customer_by_chat_identity(chat_user_id, identity_only=identity_only)
         print("The response of CustomerApi->fetch_customer_by_chat_identity:\n")
         pprint(api_response)

@@ -17,7 +17,7 @@ Method | HTTP request | Description
 [**fetch_subscription**](BillingPaymentsApi.md#fetch_subscription) | **GET** /v2/billing/subscription | Get subscription
 [**fetch_usage_summary**](BillingPaymentsApi.md#fetch_usage_summary) | **GET** /v2/billing/summary | Get usage summary
 [**keep_plan**](BillingPaymentsApi.md#keep_plan) | **POST** /billing/plan/keep | Keep the current plan
-[**run_financing_soft_pull**](BillingPaymentsApi.md#run_financing_soft_pull) | **POST** /v2/billing/financing/soft-pull | Run a consumer-authorized financing soft credit inquiry (LeadFi, tri-bureau) Consumer-initiated FCRA permissible purpose: the authenticated user explicitly authorizes the check (disclosure text is submitted verbatim and persisted as evidence). The consent IP is captured server-side from the request; the inquiry is refused when it cannot be captured. Fails fast until LeadFi credentials are provisioned (go-live gated on counsel sign-off).
+[**run_financing_soft_pull**](BillingPaymentsApi.md#run_financing_soft_pull) | **POST** /v2/billing/financing/soft-pull | Run a consumer-authorized financing soft credit inquiry (LeadFi, tri-bureau)
 [**save_payment_method**](BillingPaymentsApi.md#save_payment_method) | **PUT** /v2/billing/paymentMethod | Save payment method
 [**set_default_payment_method**](BillingPaymentsApi.md#set_default_payment_method) | **POST** /v2/billing/paymentMethod/default | Set payment method as default
 [**set_industry**](BillingPaymentsApi.md#set_industry) | **PUT** /v2/billing/industry | Set merchant&#39;s industry
@@ -1024,7 +1024,9 @@ This endpoint does not need any parameter.
 # **run_financing_soft_pull**
 > WTFinancingSoftPullResponse run_financing_soft_pull(wt_financing_soft_pull_request)
 
-Run a consumer-authorized financing soft credit inquiry (LeadFi, tri-bureau) Consumer-initiated FCRA permissible purpose: the authenticated user explicitly authorizes the check (disclosure text is submitted verbatim and persisted as evidence). The consent IP is captured server-side from the request; the inquiry is refused when it cannot be captured. Fails fast until LeadFi credentials are provisioned (go-live gated on counsel sign-off).
+Run a consumer-authorized financing soft credit inquiry (LeadFi, tri-bureau)
+
+Consumer-initiated FCRA permissible purpose: the authenticated user explicitly authorizes the check (disclosure text is submitted verbatim and persisted as evidence). The consent IP is captured server-side from the request; the inquiry is refused when it cannot be captured. Fails fast until LeadFi credentials are provisioned (go-live gated on counsel sign-off).
 
 ### Example
 
@@ -1061,7 +1063,7 @@ with wallet.ApiClient(configuration) as api_client:
     wt_financing_soft_pull_request = wallet.WTFinancingSoftPullRequest() # WTFinancingSoftPullRequest | 
 
     try:
-        # Run a consumer-authorized financing soft credit inquiry (LeadFi, tri-bureau) Consumer-initiated FCRA permissible purpose: the authenticated user explicitly authorizes the check (disclosure text is submitted verbatim and persisted as evidence). The consent IP is captured server-side from the request; the inquiry is refused when it cannot be captured. Fails fast until LeadFi credentials are provisioned (go-live gated on counsel sign-off).
+        # Run a consumer-authorized financing soft credit inquiry (LeadFi, tri-bureau)
         api_response = api_instance.run_financing_soft_pull(wt_financing_soft_pull_request)
         print("The response of BillingPaymentsApi->run_financing_soft_pull:\n")
         pprint(api_response)

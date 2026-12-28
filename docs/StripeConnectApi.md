@@ -4,15 +4,17 @@ All URIs are relative to *https://api.wall.et*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**create_connect_onboarding_link**](StripeConnectApi.md#create_connect_onboarding_link) | **POST** /v2/connect/account/onboarding-link | Create a Stripe Connect onboarding link Creates the merchant&#39;s STANDARD connected account on first call (pass-through model; the merchant owns their Stripe relationship) and returns a hosted onboarding link (single-use, expiring). returnUrl/refreshUrl are validated against the origin allowlist. Not a fund-moving write; 403 when the merchant&#39;s plan does not include Connect ecommerce.
-[**fetch_connect_account_status**](StripeConnectApi.md#fetch_connect_account_status) | **GET** /v2/connect/account | Get Stripe Connect account status Observability for Flow B ecommerce: the connected-account id and capability flags for the authenticated merchant, plus the derived onboarding status and the server-side ecommerce eligibility flag. Returns the defined not-started shape (accountId null) rather than 404 when onboarding has not begun.
-[**fetch_connect_payments_summary**](StripeConnectApi.md#fetch_connect_payments_summary) | **GET** /v2/connect/payments-summary | Get a read-only Connect payments summary Balances, recent payouts, and recent charges (up to 10 each) for the merchant&#39;s connected account, in Stripe minor units with currency codes. Read-only observability; Wallet is not in the Flow B money path.
+[**create_connect_onboarding_link**](StripeConnectApi.md#create_connect_onboarding_link) | **POST** /v2/connect/account/onboarding-link | Create a Stripe Connect onboarding link
+[**fetch_connect_account_status**](StripeConnectApi.md#fetch_connect_account_status) | **GET** /v2/connect/account | Get Stripe Connect account status
+[**fetch_connect_payments_summary**](StripeConnectApi.md#fetch_connect_payments_summary) | **GET** /v2/connect/payments-summary | Get a read-only Connect payments summary
 
 
 # **create_connect_onboarding_link**
 > WTConnectOnboardingLinkResponse create_connect_onboarding_link(wt_connect_onboarding_link_request)
 
-Create a Stripe Connect onboarding link Creates the merchant's STANDARD connected account on first call (pass-through model; the merchant owns their Stripe relationship) and returns a hosted onboarding link (single-use, expiring). returnUrl/refreshUrl are validated against the origin allowlist. Not a fund-moving write; 403 when the merchant's plan does not include Connect ecommerce.
+Create a Stripe Connect onboarding link
+
+Creates the merchant's STANDARD connected account on first call (pass-through model; the merchant owns their Stripe relationship) and returns a hosted onboarding link (single-use, expiring). returnUrl/refreshUrl are validated against the origin allowlist. Not a fund-moving write; 403 when the merchant's plan does not include Connect ecommerce.
 
 ### Example
 
@@ -49,7 +51,7 @@ with wallet.ApiClient(configuration) as api_client:
     wt_connect_onboarding_link_request = wallet.WTConnectOnboardingLinkRequest() # WTConnectOnboardingLinkRequest | 
 
     try:
-        # Create a Stripe Connect onboarding link Creates the merchant's STANDARD connected account on first call (pass-through model; the merchant owns their Stripe relationship) and returns a hosted onboarding link (single-use, expiring). returnUrl/refreshUrl are validated against the origin allowlist. Not a fund-moving write; 403 when the merchant's plan does not include Connect ecommerce.
+        # Create a Stripe Connect onboarding link
         api_response = api_instance.create_connect_onboarding_link(wt_connect_onboarding_link_request)
         print("The response of StripeConnectApi->create_connect_onboarding_link:\n")
         pprint(api_response)
@@ -93,7 +95,9 @@ Name | Type | Description  | Notes
 # **fetch_connect_account_status**
 > WTConnectAccountStatus fetch_connect_account_status()
 
-Get Stripe Connect account status Observability for Flow B ecommerce: the connected-account id and capability flags for the authenticated merchant, plus the derived onboarding status and the server-side ecommerce eligibility flag. Returns the defined not-started shape (accountId null) rather than 404 when onboarding has not begun.
+Get Stripe Connect account status
+
+Observability for Flow B ecommerce: the connected-account id and capability flags for the authenticated merchant, plus the derived onboarding status and the server-side ecommerce eligibility flag. Returns the defined not-started shape (accountId null) rather than 404 when onboarding has not begun.
 
 ### Example
 
@@ -128,7 +132,7 @@ with wallet.ApiClient(configuration) as api_client:
     api_instance = wallet.StripeConnectApi(api_client)
 
     try:
-        # Get Stripe Connect account status Observability for Flow B ecommerce: the connected-account id and capability flags for the authenticated merchant, plus the derived onboarding status and the server-side ecommerce eligibility flag. Returns the defined not-started shape (accountId null) rather than 404 when onboarding has not begun.
+        # Get Stripe Connect account status
         api_response = api_instance.fetch_connect_account_status()
         print("The response of StripeConnectApi->fetch_connect_account_status:\n")
         pprint(api_response)
@@ -169,7 +173,9 @@ This endpoint does not need any parameter.
 # **fetch_connect_payments_summary**
 > WTConnectPaymentsSummary fetch_connect_payments_summary()
 
-Get a read-only Connect payments summary Balances, recent payouts, and recent charges (up to 10 each) for the merchant's connected account, in Stripe minor units with currency codes. Read-only observability; Wallet is not in the Flow B money path.
+Get a read-only Connect payments summary
+
+Balances, recent payouts, and recent charges (up to 10 each) for the merchant's connected account, in Stripe minor units with currency codes. Read-only observability; Wallet is not in the Flow B money path.
 
 ### Example
 
@@ -204,7 +210,7 @@ with wallet.ApiClient(configuration) as api_client:
     api_instance = wallet.StripeConnectApi(api_client)
 
     try:
-        # Get a read-only Connect payments summary Balances, recent payouts, and recent charges (up to 10 each) for the merchant's connected account, in Stripe minor units with currency codes. Read-only observability; Wallet is not in the Flow B money path.
+        # Get a read-only Connect payments summary
         api_response = api_instance.fetch_connect_payments_summary()
         print("The response of StripeConnectApi->fetch_connect_payments_summary:\n")
         pprint(api_response)

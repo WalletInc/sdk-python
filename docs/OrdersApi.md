@@ -4,17 +4,19 @@ All URIs are relative to *https://api.wall.et*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**fetch_order**](OrdersApi.md#fetch_order) | **GET** /orders/{orderId} | Fetch one of the authenticated merchant&#39;s orders by id Returns the order with its line items and, for a guest checkout, how it was paid (creditAppliedCents, amountChargedCents). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+[**fetch_order**](OrdersApi.md#fetch_order) | **GET** /orders/{orderId} | Fetch one of the authenticated merchant&#39;s orders by id
 [**fetch_ordering_settings**](OrdersApi.md#fetch_ordering_settings) | **GET** /ordering/settings | Get ordering settings
-[**list_orders**](OrdersApi.md#list_orders) | **GET** /orders | List the authenticated merchant&#39;s orders Newest first, each hydrated with its line items. Read-only receipts/status for Flow B.
-[**redact_order_donor_note**](OrdersApi.md#redact_order_donor_note) | **POST** /orders/{orderId}/donor-note/redact | Redact (soft-delete) the donor note on one of the authenticated merchant&#39;s orders KAN-862 takedown path: hides a guest-supplied tip / donation note from every surface. The original text is RETAINED server-side (soft-delete) for a possible exposure / legal review; no \&quot;[redacted]\&quot; placeholder is shown. Idempotent (an order with no note, or an already-redacted note, is a no-op). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+[**list_orders**](OrdersApi.md#list_orders) | **GET** /orders | List the authenticated merchant&#39;s orders
+[**redact_order_donor_note**](OrdersApi.md#redact_order_donor_note) | **POST** /orders/{orderId}/donor-note/redact | Redact (soft-delete) the donor note on one of the authenticated merchant&#39;s orders
 [**update_ordering_settings**](OrdersApi.md#update_ordering_settings) | **PUT** /ordering/settings | Update ordering settings
 
 
 # **fetch_order**
 > WTOrder fetch_order(order_id)
 
-Fetch one of the authenticated merchant's orders by id Returns the order with its line items and, for a guest checkout, how it was paid (creditAppliedCents, amountChargedCents). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+Fetch one of the authenticated merchant's orders by id
+
+Returns the order with its line items and, for a guest checkout, how it was paid (creditAppliedCents, amountChargedCents). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
 
 ### Example
 
@@ -50,7 +52,7 @@ with wallet.ApiClient(configuration) as api_client:
     order_id = 'order_id_example' # str | 
 
     try:
-        # Fetch one of the authenticated merchant's orders by id Returns the order with its line items and, for a guest checkout, how it was paid (creditAppliedCents, amountChargedCents). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+        # Fetch one of the authenticated merchant's orders by id
         api_response = api_instance.fetch_order(order_id)
         print("The response of OrdersApi->fetch_order:\n")
         pprint(api_response)
@@ -170,7 +172,9 @@ This endpoint does not need any parameter.
 # **list_orders**
 > List[WTOrder] list_orders(venue_id=venue_id)
 
-List the authenticated merchant's orders Newest first, each hydrated with its line items. Read-only receipts/status for Flow B.
+List the authenticated merchant's orders
+
+Newest first, each hydrated with its line items. Read-only receipts/status for Flow B.
 
 ### Example
 
@@ -206,7 +210,7 @@ with wallet.ApiClient(configuration) as api_client:
     venue_id = 'venue_id_example' # str | Only the orders of this Dining outlet (DI...) or Lounge (LO...), so each kitchen sees its own. (optional)
 
     try:
-        # List the authenticated merchant's orders Newest first, each hydrated with its line items. Read-only receipts/status for Flow B.
+        # List the authenticated merchant's orders
         api_response = api_instance.list_orders(venue_id=venue_id)
         print("The response of OrdersApi->list_orders:\n")
         pprint(api_response)
@@ -250,7 +254,9 @@ Name | Type | Description  | Notes
 # **redact_order_donor_note**
 > WTOrder redact_order_donor_note(order_id)
 
-Redact (soft-delete) the donor note on one of the authenticated merchant's orders KAN-862 takedown path: hides a guest-supplied tip / donation note from every surface. The original text is RETAINED server-side (soft-delete) for a possible exposure / legal review; no \"[redacted]\" placeholder is shown. Idempotent (an order with no note, or an already-redacted note, is a no-op). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+Redact (soft-delete) the donor note on one of the authenticated merchant's orders
+
+KAN-862 takedown path: hides a guest-supplied tip / donation note from every surface. The original text is RETAINED server-side (soft-delete) for a possible exposure / legal review; no \"[redacted]\" placeholder is shown. Idempotent (an order with no note, or an already-redacted note, is a no-op). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
 
 ### Example
 
@@ -286,7 +292,7 @@ with wallet.ApiClient(configuration) as api_client:
     order_id = 'order_id_example' # str | 
 
     try:
-        # Redact (soft-delete) the donor note on one of the authenticated merchant's orders KAN-862 takedown path: hides a guest-supplied tip / donation note from every surface. The original text is RETAINED server-side (soft-delete) for a possible exposure / legal review; no \"[redacted]\" placeholder is shown. Idempotent (an order with no note, or an already-redacted note, is a no-op). 403-family error if the order belongs to another merchant (ownership is asserted server-side).
+        # Redact (soft-delete) the donor note on one of the authenticated merchant's orders
         api_response = api_instance.redact_order_donor_note(order_id)
         print("The response of OrdersApi->redact_order_donor_note:\n")
         pprint(api_response)
